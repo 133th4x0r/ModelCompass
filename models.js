@@ -6,7 +6,13 @@
 // separate company list.
 //
 // Format:
-//   { name: "Model name", company: "Company", score: 61 }
+//   { name: "Model name", company: "Company", score: 61, deprecated: false }
+//
+// name        the model name. It must be unique.
+// company     the company name. The company dropdown is built from this field.
+// score       a single number from Artificial Analysis.
+// deprecated  true if Artificial Analysis no longer lists the model.
+//             The page then shows a note under the score.
 //
 // The sample values below are placeholders. Replace them with the
 // scores you read from Artificial Analysis.

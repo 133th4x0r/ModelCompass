@@ -4,9 +4,11 @@
 const modelSelect = document.getElementById("model-select");
 const companySelect = document.getElementById("company-select");
 const modelScore = document.getElementById("model-score");
+const modelDeprecated = document.getElementById("model-deprecated");
 const result = document.getElementById("result");
 const resultName = document.getElementById("result-name");
 const resultScore = document.getElementById("result-score");
+const resultDeprecated = document.getElementById("result-deprecated");
 const message = document.getElementById("message");
 
 // Companies in alphabetical order, built from the model list.
@@ -73,6 +75,7 @@ function update() {
   const model = MODELS[Number(modelSelect.value)];
   if (!model) {
     modelScore.textContent = "";
+    modelDeprecated.hidden = true;
     result.hidden = true;
     message.hidden = false;
     message.textContent = "No models in the list. Add models to models.js.";
@@ -80,6 +83,7 @@ function update() {
   }
 
   modelScore.textContent = model.score;
+  modelDeprecated.hidden = !model.deprecated;
 
   const company = companySelect.value;
   const closest = company ? findClosest(model, company) : null;
@@ -95,6 +99,7 @@ function update() {
   result.hidden = false;
   resultName.textContent = closest.name;
   resultScore.textContent = closest.score;
+  resultDeprecated.hidden = !closest.deprecated;
 }
 
 function onModelChange() {

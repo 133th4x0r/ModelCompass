@@ -77,6 +77,14 @@ select {
   margin-top: 8px;
 }
 
+.deprecated-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #555;
+  text-align: center;
+}
+
 .message {
   margin-top: 16px;
   font-size: 18px;
