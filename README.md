@@ -1,2 +1,35 @@
-# ModelCompass
+# Model Compass
 
+Compare AI models from different companies by score. Pick a model and a company. Model Compass shows the model from that company with the closest score.
+
+Scores come from the [Artificial Analysis](https://artificialanalysis.ai/) Intelligence Index. You enter them by hand in `models.js`.
+
+## Run the site
+
+Open `index.html` in a browser. Or start a local server:
+
+```sh
+python -m http.server 8000
+```
+
+Then open http://127.0.0.1:8000/.
+
+## Add or change models
+
+Edit `models.js`. Each model is one object:
+
+```js
+{ name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 61 },
+```
+
+- `name` is the model name. It must be unique.
+- `company` is the company name. The company dropdown is built from this field.
+- `score` is a single number.
+
+The sample models in `models.js` are placeholders. Replace them with real data.
+
+## How the match works
+
+- The company dropdown hides the company of the selected model. The two models in a comparison never come from the same company.
+- The site picks the model from the selected company with the smallest difference in score.
+- If two models in that company have the same score difference, the site shows the first one in the list.

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Compass</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Model Compass</h1>
+  </header>
+
+  <main class="compare">
+    <section class="panel">
+      <label for="model-select">Model</label>
+      <select id="model-select"></select>
+      <div class="score" id="model-score"></div>
+    </section>
+
+    <div class="connector">is most like</div>
+
+    <section class="panel">
+      <label for="company-select">Company</label>
+      <select id="company-select"></select>
+      <div class="result" id="result" hidden>
+        <div class="result-name" id="result-name"></div>
+        <div class="score" id="result-score"></div>
+      </div>
+      <p class="message" id="message" hidden></p>
+    </section>
+  </main>
+
+  <footer class="disclaimer">
+    <p>The scores on this page are placeholder values. They are not real Artificial Analysis scores yet.</p>
+  </footer>
+
+  <script src="models.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
