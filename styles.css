@@ -133,6 +133,14 @@ header h1 {
   margin-top: 8px;
 }
 
+.gap-warning {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #111;
+  text-align: center;
+}
+
 .deprecated-note {
   margin: 12px 0 0;
   font-size: 13px;

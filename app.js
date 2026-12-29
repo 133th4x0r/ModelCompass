@@ -13,7 +13,11 @@ const result = document.getElementById("result");
 const resultName = document.getElementById("result-name");
 const resultScore = document.getElementById("result-score");
 const resultDeprecated = document.getElementById("result-deprecated");
+const resultWarning = document.getElementById("result-warning");
 const message = document.getElementById("message");
+
+// If the closest model is further away than this, show a warning.
+const SUBSTANTIAL_GAP = 15;
 
 let selectedModelIndex = MODELS.length > 0 ? 0 : -1;
 let selectedCompany = null;
@@ -185,6 +189,7 @@ function update() {
   if (!model) {
     modelScore.textContent = "";
     modelDeprecated.hidden = true;
+    resultWarning.hidden = true;
     result.hidden = true;
     message.hidden = false;
     message.textContent = "No models in the list. Add models to models.js.";
@@ -207,6 +212,7 @@ function update() {
   result.hidden = false;
   resultName.textContent = closest.name;
   resultScore.textContent = closest.score;
+  resultWarning.hidden = Math.abs(closest.score - model.score) <= SUBSTANTIAL_GAP;
   resultDeprecated.hidden = !closest.deprecated;
 }
 
