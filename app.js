@@ -1,8 +1,12 @@
 // Model Compass logic: pick one model and one company, then find the
 // model from that company with the closest score.
 
-const modelSelect = document.getElementById("model-select");
-const companySelect = document.getElementById("company-select");
+const modelSearch = document.getElementById("model-search");
+const modelOptions = document.getElementById("model-options");
+const modelPicker = document.getElementById("model-picker");
+const companySearch = document.getElementById("company-search");
+const companyOptions = document.getElementById("company-options");
+const companyPicker = document.getElementById("company-picker");
 const modelScore = document.getElementById("model-score");
 const modelDeprecated = document.getElementById("model-deprecated");
 const result = document.getElementById("result");
@@ -11,52 +15,26 @@ const resultScore = document.getElementById("result-score");
 const resultDeprecated = document.getElementById("result-deprecated");
 const message = document.getElementById("message");
 
+let selectedModelIndex = MODELS.length > 0 ? 0 : -1;
+let selectedCompany = null;
+
+// Indexes of the model options that are currently visible in the list.
+let visibleModels = [];
+// Names of the company options that are currently visible in the list.
+let visibleCompanies = [];
+
 // Companies in alphabetical order, built from the model list.
 function getCompanies(models) {
   const names = new Set(models.map((m) => m.company));
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
-// Fill the model dropdown. Models are grouped by company.
-function fillModelSelect() {
-  modelSelect.innerHTML = "";
-  for (const company of getCompanies(MODELS)) {
-    const group = document.createElement("optgroup");
-    group.label = company;
-
-    const models = MODELS
-      .map((model, index) => ({ model, index }))
-      .filter(({ model }) => model.company === company)
-      .sort((a, b) => b.model.score - a.model.score || a.model.name.localeCompare(b.model.name));
-
-    for (const { model, index } of models) {
-      const option = document.createElement("option");
-      option.value = String(index);
-      option.textContent = model.name;
-      group.appendChild(option);
-    }
-    modelSelect.appendChild(group);
-  }
-}
-
-// Fill the company dropdown. The selected model's company is left out,
-// so the two models in the comparison never come from the same company.
-function fillCompanySelect(selectedModel) {
-  const previous = companySelect.value;
-  companySelect.innerHTML = "";
-
-  for (const company of getCompanies(MODELS)) {
-    if (company === selectedModel.company) continue;
-    const option = document.createElement("option");
-    option.value = company;
-    option.textContent = company;
-    companySelect.appendChild(option);
-  }
-
-  // Keep the previous company if it is still in the list.
-  if ([...companySelect.options].some((o) => o.value === previous)) {
-    companySelect.value = previous;
-  }
+// Companies the user can compare with. The selected model's company is
+// left out, so the two models never come from the same company.
+function getAvailableCompanies() {
+  const model = MODELS[selectedModelIndex];
+  if (!model) return [];
+  return getCompanies(MODELS).filter((company) => company !== model.company);
 }
 
 // Find the model from `company` whose score is closest to `model.score`.
@@ -71,8 +49,139 @@ function findClosest(model, company) {
   return best;
 }
 
+// ----- Model picker -----
+
+// Fill the model list with the models that match `query`.
+// An empty query shows all models.
+function renderModelList(query) {
+  const q = query.trim().toLowerCase();
+  visibleModels = [];
+  modelOptions.innerHTML = "";
+
+  for (const company of getCompanies(MODELS)) {
+    const matches = MODELS
+      .map((model, index) => ({ model, index }))
+      .filter(({ model }) =>
+        model.company === company &&
+        (q === "" || model.name.toLowerCase().includes(q) || company.toLowerCase().includes(q))
+      )
+      .sort((a, b) => b.model.score - a.model.score || a.model.name.localeCompare(b.model.name));
+
+    if (matches.length === 0) continue;
+
+    const header = document.createElement("li");
+    header.className = "picker-group";
+    header.textContent = company;
+    modelOptions.appendChild(header);
+
+    for (const { model, index } of matches) {
+      const item = document.createElement("li");
+      item.className = "picker-option";
+      if (index === selectedModelIndex) item.classList.add("selected");
+      item.textContent = model.name;
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", index === selectedModelIndex ? "true" : "false");
+      item.addEventListener("click", () => chooseModel(index));
+      modelOptions.appendChild(item);
+      visibleModels.push(index);
+    }
+  }
+
+  if (visibleModels.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "picker-empty";
+    empty.textContent = "No models found";
+    modelOptions.appendChild(empty);
+  }
+}
+
+function openModelList(query) {
+  modelOptions.hidden = false;
+  modelSearch.setAttribute("aria-expanded", "true");
+  renderModelList(query);
+}
+
+function closeModelList() {
+  if (modelOptions.hidden) return;
+  modelOptions.hidden = true;
+  modelSearch.setAttribute("aria-expanded", "false");
+  modelSearch.value = selectedModelIndex >= 0 ? MODELS[selectedModelIndex].name : "";
+}
+
+function chooseModel(index) {
+  selectedModelIndex = index;
+  const model = MODELS[index];
+
+  modelOptions.hidden = true;
+  modelSearch.setAttribute("aria-expanded", "false");
+  modelSearch.value = model.name;
+
+  // Keep the selected company if it is still valid for the new model.
+  const available = getAvailableCompanies();
+  if (!available.includes(selectedCompany)) {
+    selectedCompany = available.length > 0 ? available[0] : null;
+  }
+  companySearch.value = selectedCompany ?? "";
+
+  update();
+}
+
+// ----- Company picker -----
+
+// Fill the company list with the companies that match `query`.
+// An empty query shows all companies.
+function renderCompanyList(query) {
+  const q = query.trim().toLowerCase();
+  visibleCompanies = [];
+  companyOptions.innerHTML = "";
+
+  for (const company of getAvailableCompanies()) {
+    if (q !== "" && !company.toLowerCase().includes(q)) continue;
+
+    const item = document.createElement("li");
+    item.className = "picker-option";
+    if (company === selectedCompany) item.classList.add("selected");
+    item.textContent = company;
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", company === selectedCompany ? "true" : "false");
+    item.addEventListener("click", () => chooseCompany(company));
+    companyOptions.appendChild(item);
+    visibleCompanies.push(company);
+  }
+
+  if (visibleCompanies.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "picker-empty";
+    empty.textContent = getAvailableCompanies().length === 0 ? "No other company to compare with" : "No companies found";
+    companyOptions.appendChild(empty);
+  }
+}
+
+function openCompanyList(query) {
+  companyOptions.hidden = false;
+  companySearch.setAttribute("aria-expanded", "true");
+  renderCompanyList(query);
+}
+
+function closeCompanyList() {
+  if (companyOptions.hidden) return;
+  companyOptions.hidden = true;
+  companySearch.setAttribute("aria-expanded", "false");
+  companySearch.value = selectedCompany ?? "";
+}
+
+function chooseCompany(company) {
+  selectedCompany = company;
+  companyOptions.hidden = true;
+  companySearch.setAttribute("aria-expanded", "false");
+  companySearch.value = company;
+  update();
+}
+
+// ----- Results -----
+
 function update() {
-  const model = MODELS[Number(modelSelect.value)];
+  const model = MODELS[selectedModelIndex];
   if (!model) {
     modelScore.textContent = "";
     modelDeprecated.hidden = true;
@@ -85,8 +194,7 @@ function update() {
   modelScore.textContent = model.score;
   modelDeprecated.hidden = !model.deprecated;
 
-  const company = companySelect.value;
-  const closest = company ? findClosest(model, company) : null;
+  const closest = selectedCompany ? findClosest(model, selectedCompany) : null;
 
   if (!closest) {
     result.hidden = true;
@@ -102,20 +210,58 @@ function update() {
   resultDeprecated.hidden = !closest.deprecated;
 }
 
-function onModelChange() {
-  const model = MODELS[Number(modelSelect.value)];
-  if (!model) return;
-  fillCompanySelect(model);
-  update();
-}
+// ----- Events -----
 
-fillModelSelect();
-if (MODELS.length > 0) {
-  modelSelect.value = "0";
-  onModelChange();
-} else {
-  update();
-}
+modelSearch.addEventListener("focus", () => {
+  openModelList("");
+  modelSearch.select();
+});
 
-modelSelect.addEventListener("change", onModelChange);
-companySelect.addEventListener("change", update);
+modelSearch.addEventListener("input", () => {
+  openModelList(modelSearch.value);
+});
+
+modelSearch.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && visibleModels.length > 0) {
+    event.preventDefault();
+    chooseModel(visibleModels[0]);
+  } else if (event.key === "Escape") {
+    closeModelList();
+    modelSearch.select();
+  }
+});
+
+companySearch.addEventListener("focus", () => {
+  openCompanyList("");
+  companySearch.select();
+});
+
+companySearch.addEventListener("input", () => {
+  openCompanyList(companySearch.value);
+});
+
+companySearch.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && visibleCompanies.length > 0) {
+    event.preventDefault();
+    chooseCompany(visibleCompanies[0]);
+  } else if (event.key === "Escape") {
+    closeCompanyList();
+    companySearch.select();
+  }
+});
+
+// Close the lists when the user clicks somewhere else.
+document.addEventListener("mousedown", (event) => {
+  if (!modelPicker.contains(event.target)) closeModelList();
+  if (!companyPicker.contains(event.target)) closeCompanyList();
+});
+
+// ----- Start -----
+
+if (selectedModelIndex >= 0) {
+  modelSearch.value = MODELS[selectedModelIndex].name;
+  const available = getAvailableCompanies();
+  selectedCompany = available.length > 0 ? available[0] : null;
+  companySearch.value = selectedCompany ?? "";
+}
+update();

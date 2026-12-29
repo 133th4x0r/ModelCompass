@@ -13,8 +13,13 @@
 
   <main class="compare">
     <section class="panel">
-      <label for="model-select">Model</label>
-      <select id="model-select"></select>
+      <label for="model-search">Model</label>
+      <div class="picker" id="model-picker">
+        <input type="search" id="model-search" class="picker-input" placeholder="Search models"
+          autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false"
+          aria-controls="model-options" aria-autocomplete="list">
+        <ul class="picker-list" id="model-options" role="listbox" hidden></ul>
+      </div>
       <div class="score" id="model-score"></div>
       <p class="deprecated-note" id="model-deprecated" hidden>Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated.</p>
     </section>
@@ -22,8 +27,13 @@
     <div class="connector">is most like</div>
 
     <section class="panel">
-      <label for="company-select">Company</label>
-      <select id="company-select"></select>
+      <label for="company-search">Company</label>
+      <div class="picker" id="company-picker">
+        <input type="search" id="company-search" class="picker-input" placeholder="Search companies"
+          autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false"
+          aria-controls="company-options" aria-autocomplete="list">
+        <ul class="picker-list" id="company-options" role="listbox" hidden></ul>
+      </div>
       <div class="result" id="result" hidden>
         <div class="result-name" id="result-name"></div>
         <div class="score" id="result-score"></div>
