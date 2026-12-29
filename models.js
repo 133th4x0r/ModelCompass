@@ -38,7 +38,7 @@ const MODELS = [
   // SpaceXAI
   { name: "Grok 4.7", company: "SpaceXAI", score: 34, deprecated: false },
   // Alibaba
-  { name: "Qwen 4 Max", company: "Alibaba", score: 39, deprecated: false },
+  { name: "Qwen4 Max", company: "Alibaba", score: 39, deprecated: false },
   // Mistral
   { name: "Mistral Large 4", company: "Mistral AI", score: 24, deprecated: false },
 ];
