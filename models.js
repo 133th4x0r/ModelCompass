@@ -18,14 +18,22 @@
 // scores you read from Artificial Analysis.
 
 const MODELS = [
-  { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 61 },
-  { name: "Claude Opus 5", company: "Anthropic", score: 65 },
-  { name: "Claude Sonnet 5", company: "Anthropic", score: 58 },
-  { name: "GPT-5.4", company: "OpenAI", score: 66 },
-  { name: "GPT-5.4 mini", company: "OpenAI", score: 57 },
-  { name: "Gemini 3.5 Pro", company: "Google", score: 67 },
-  { name: "Gemini 3.5 Flash", company: "Google", score: 56 },
-  { name: "Grok 5", company: "xAI", score: 62 },
-  { name: "Qwen 4 Max", company: "Alibaba", score: 59 },
-  { name: "Mistral Large 3", company: "Mistral AI", score: 54 },
+  // DeepSeek
+  { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 40, deprecated: false },
+  // Anthropic
+  { name: "Claude Opus 5", company: "Anthropic", score: 61, deprecated: true },
+  { name: "Claude Sonnet 5", company: "Anthropic", score: 53, deprecated: true },
+  // NVIDIA
+  { name: "Nemotron 3.5 Super VL", company: "NVIDIA", score: 13, deprecated: false },
+  // OpenAI
+  { name: "GPT-5.4", company: "OpenAI", score: 57, deprecated: true },
+  { name: "GPT-5.4 mini", company: "OpenAI", score: 48, deprecated: true },
+  // Google
+  { name: "Gemini 3.5 Flash", company: "Google", score: 55, deprecated: true },
+  // SpaceXAI
+  { name: "Grok 4.7", company: "SpaceXAI", score: 34, deprecated: false },
+  // Alibaba
+  { name: "Qwen 4 Max", company: "Alibaba", score: 39, deprecated: false },
+  // Mistral
+  { name: "Mistral Large 4", company: "Mistral AI", score: 24, deprecated: false },
 ];
