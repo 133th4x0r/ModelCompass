@@ -3,6 +3,9 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   padding: 24px;
   font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -17,6 +20,8 @@ header h1 {
 }
 
 .compare {
+  flex: 1 0 auto;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -109,9 +114,10 @@ header h1 {
 }
 
 .connector {
-  align-self: center;
+  align-self: flex-start;
   font-size: 20px;
   color: #333;
+  white-space: nowrap;
 }
 
 .score {
@@ -127,6 +133,9 @@ header h1 {
 
 .result-name {
   font-size: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .result .score {
@@ -154,6 +163,16 @@ header h1 {
   font-size: 18px;
   color: #555;
   text-align: center;
+}
+
+footer {
+  padding: 8px 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+footer a {
+  color: #555;
 }
 
 @media (max-width: 760px) {

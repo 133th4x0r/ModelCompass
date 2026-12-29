@@ -20,8 +20,11 @@
           aria-controls="model-options" aria-autocomplete="list">
         <ul class="picker-list" id="model-options" role="listbox" hidden></ul>
       </div>
-      <div class="score" id="model-score"></div>
-      <p class="deprecated-note" id="model-deprecated" hidden>Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated.</p>
+      <div class="result">
+        <div class="result-name" aria-hidden="true">&nbsp;</div>
+        <div class="score" id="model-score"></div>
+        <p class="deprecated-note" id="model-deprecated" hidden>Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated.</p>
+      </div>
     </section>
 
     <div class="connector">is most like</div>
@@ -43,6 +46,10 @@
       <p class="message" id="message" hidden></p>
     </section>
   </main>
+
+  <footer>
+    <a href="https://github.com/133th4x0r/ModelCompass" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
 
   <script src="models.js"></script>
   <script src="app.js"></script>

@@ -15,6 +15,7 @@ const resultScore = document.getElementById("result-score");
 const resultDeprecated = document.getElementById("result-deprecated");
 const resultWarning = document.getElementById("result-warning");
 const message = document.getElementById("message");
+const connector = document.querySelector(".connector");
 
 // If the closest model is further away than this, show a warning.
 const SUBSTANTIAL_GAP = 15;
@@ -184,6 +185,18 @@ function chooseCompany(company) {
 
 // ----- Results -----
 
+// Put "is most like" at the same height as the score on the left.
+function alignConnector() {
+  if (window.innerWidth <= 760) {
+    connector.style.marginTop = "";
+    return;
+  }
+  const scoreRect = modelScore.getBoundingClientRect();
+  const compareRect = connector.parentElement.getBoundingClientRect();
+  const center = scoreRect.top - compareRect.top + scoreRect.height / 2;
+  connector.style.marginTop = Math.round(center - connector.offsetHeight / 2) + "px";
+}
+
 function update() {
   const model = MODELS[selectedModelIndex];
   if (!model) {
@@ -193,6 +206,7 @@ function update() {
     result.hidden = true;
     message.hidden = false;
     message.textContent = "No models in the list. Add models to models.js.";
+    alignConnector();
     return;
   }
 
@@ -205,15 +219,18 @@ function update() {
     result.hidden = true;
     message.hidden = false;
     message.textContent = "No other company to compare with.";
+    alignConnector();
     return;
   }
 
   message.hidden = true;
   result.hidden = false;
   resultName.textContent = closest.name;
+  resultName.title = closest.name;
   resultScore.textContent = closest.score;
   resultWarning.hidden = Math.abs(closest.score - model.score) <= SUBSTANTIAL_GAP;
   resultDeprecated.hidden = !closest.deprecated;
+  alignConnector();
 }
 
 // ----- Events -----
@@ -255,6 +272,8 @@ companySearch.addEventListener("keydown", (event) => {
     companySearch.select();
   }
 });
+
+window.addEventListener("resize", alignConnector);
 
 // Close the lists when the user clicks somewhere else.
 document.addEventListener("mousedown", (event) => {
