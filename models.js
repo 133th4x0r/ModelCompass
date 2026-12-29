@@ -13,9 +13,6 @@
 // score       a single number from Artificial Analysis.
 // deprecated  true if Artificial Analysis no longer lists the model.
 //             The page then shows a note under the score.
-//
-// The sample values below are placeholders. Replace them with the
-// scores you read from Artificial Analysis.
 
 const MODELS = [
   // DeepSeek

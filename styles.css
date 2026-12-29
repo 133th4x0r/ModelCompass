@@ -92,20 +92,6 @@ select {
   text-align: center;
 }
 
-.disclaimer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 16px 0 8px;
-  border-top: 1px solid #ddd;
-  font-size: 14px;
-  color: #555;
-  text-align: center;
-}
-
-.disclaimer p {
-  margin: 0;
-}
-
 @media (max-width: 760px) {
   header h1 {
     margin-bottom: 24px;

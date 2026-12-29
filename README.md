@@ -9,10 +9,10 @@ Scores come from the [Artificial Analysis](https://artificialanalysis.ai/) Intel
 Open `index.html` in a browser. Or start a local server:
 
 ```sh
-python -m http.server 8000
+python -m http.server 8123
 ```
 
-Then open http://127.0.0.1:8000/.
+Then open http://127.0.0.1:8123/.
 
 ## Add or change models
 
@@ -26,8 +26,6 @@ Edit `models.js`. Each model is one object:
 - `company` is the company name. The company dropdown is built from this field.
 - `score` is a single number.
 - `deprecated` is `true` or `false`. Set it to `true` if Artificial Analysis no longer lists the model. The page then shows a note under the score: "Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated."
-
-The sample models in `models.js` are placeholders. Replace them with real data.
 
 ## How the match works
 
