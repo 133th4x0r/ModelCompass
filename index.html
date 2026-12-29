@@ -51,24 +51,34 @@
     <h2>FAQ</h2>
     <details>
       <summary>What is Model Compass?</summary>
-      <p>Model Compass removes the confusion from comparing AI models by using companies you're already familiar with as a reference. Pick any model on the left side and a company on the right. Model Compass will show you the model from that company that is closest to your chosen model.</p>
+      <p>Model Compass helps you compare AI models by using companies you're already familiar with as a reference. Pick any model in the first box and a company in the second box. Model Compass will show you the model from that company with the closest score.</p>
+    </details>
+    <details>
+      <summary>Why is model ___ missing?</summary>
+      <p>Currently, we add model scores manually, so it might take a while for a new model to be added to the database.</p>
+      <p>If a model has been out for a while, has a public Artificial Analysis score, and is still missing from Model Compass, <a href="https://github.com/133th4x0r/ModelCompass/issues/new" target="_blank">let us know</a> so we can add it!</p>
     </details>
     <details>
       <summary>Where do the scores come from?</summary>
-      <p>All scores on Model Compass come from <a href="https://artificialanalysis.ai/" target="_blank">Artificial Analysis</a>.</p>
+      <p>All scores on Model Compass come from the <a href="https://artificialanalysis.ai/" target="_blank">Artificial Analysis Intelligence Index</a>. Each model gets one score - higher is better.</p>
     </details>
     <details>
       <summary>What does "deprecated" mean?</summary>
       <p>The deprecated warning is applied to models that meet either of the following conditions:</p>
       <ul>
-        <li>There is a newer version of the same model, usually available at the same price or cheaper. (Example: Opus 5 -> Opus 5.6)</li>
-        <li>The model is no longer being tested on Artificial Analysis, usually because it is too old. (Example: Nemotron 3 Ultra)</li>
+        <li>There is a newer version of the same model, usually available at the same price or cheaper. (Example: Claude Opus 5 -> Claude Opus 5.6)</li>
+        <li>The model is no longer listed on Artificial Analysis, often because it is too old. (Example: Nemotron 3 Ultra)</li>
       </ul>
-      <p>The deprecation warning should not be interpreted as the model being bad.</p>
+      <p>A deprecated model can still be good. Its score is the last score Artificial Analysis gave it.</p>
     </details>
     <details>
       <summary>Why do I see a warning that the gap is large?</summary>
-      <p>If your chosen company does not currently have a model that is reasonably close to your chosen model, a warning will be shown. In this case, we recommend choosing a different company for a more accurate comparison.</p>
+      <p>The gap is the difference between your model's score and the score of the closest model from that company. If the gap is more than 15 points, the company has no model at a similar level right now. Try another company for a closer comparison. This rule is our own choice, not from Artificial Analysis.
+      </p>
+    </details>
+    <details>
+      <summary>Something is wrong.</summary>
+      <p><a href="https://github.com/133th4x0r/ModelCompass/issues/new" target="_blank">Please let us know!</a></p>
     </details>
   </section>
 
