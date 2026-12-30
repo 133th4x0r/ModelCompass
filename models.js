@@ -54,9 +54,10 @@ const MODELS = [
   { name: "Mistral 5 Flash", company: "Mistral", score: 37, deprecated: false },
   { name: "Mistral Large 4", company: "Mistral", score: 24, deprecated: false },
   // NVIDIA
-  { name: "Nemotron 3 Ultra 550B A55B", company: "NVIDIA", score: 47.7, deprecated: true },
-  { name: "Nemotron 3.5 Lightning", company: "NVIDIA", score: 24, deprecated: true },
-  { name: "Nemotron 3.5 Super VL", company: "NVIDIA", score: 13, deprecated: false },
+  { name: "Nemotron 3 Ultra", company: "NVIDIA", score: 873, deprecated: true },
+  { name: "Nemotron 3 Super 120B A12B", company: "NVIDIA", score: 1360, deprecated: false },
+  { name: "Nemotron 3.5 Lightning 30B A3B", company: "NVIDIA", score: 1351, deprecated: true },
+  { name: "Nemotron 3.5 Super VL 120B A12B", company: "NVIDIA", score: 880, deprecated: false },
   // OpenAI
   { name: "GPT-6.3 Astra", company: "OpenAI", score: 61, deprecated: false },
   { name: "GPT-5.4", company: "OpenAI", score: 57, deprecated: true },
