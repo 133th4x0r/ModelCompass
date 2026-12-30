@@ -20,6 +20,7 @@ const resultWarning = document.getElementById("result-warning");
 const message = document.getElementById("message");
 const connector = document.querySelector(".connector");
 const swapButton = document.getElementById("swap");
+const themeToggle = document.getElementById("theme-toggle");
 
 // If the closest model is further away than this, show a warning.
 const SUBSTANTIAL_GAP = 15;
@@ -28,21 +29,15 @@ const SUBSTANTIAL_GAP = 15;
 // at most this many points larger than the gap of the closest model.
 const CLOSE_MARGIN = 5;
 
+// The current pick. A model index of -1 means no model is picked.
 let selectedModelIndex = -1;
 let selectedCompany = null;
 
-// Indexes of the model options that are currently visible in the list.
-let visibleModels = [];
-// Position of the active option in the model list. -1 means no active option.
-let activeModelPos = -1;
-// Names of the company options that are currently visible in the list.
-let visibleCompanies = [];
-// Position of the active option in the company list. -1 means no active option.
-let activeCompanyPos = -1;
+// ----- Data helpers -----
 
 // Companies in alphabetical order, built from the model list.
-function getCompanies(models) {
-  const names = new Set(models.map((m) => m.company));
+function getCompanies() {
+  const names = new Set(MODELS.map((model) => model.company));
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
@@ -51,8 +46,8 @@ function getCompanies(models) {
 // Before a model is picked, every company is available.
 function getAvailableCompanies() {
   const model = MODELS[selectedModelIndex];
-  if (!model) return getCompanies(MODELS);
-  return getCompanies(MODELS).filter((company) => company !== model.company);
+  if (!model) return getCompanies();
+  return getCompanies().filter((company) => company !== model.company);
 }
 
 // Find the models from `company` with the closest scores to `model.score`,
@@ -66,16 +61,145 @@ function findClosestModels(model, company, limit) {
     .map((entry) => entry.candidate);
 }
 
-// ----- Model picker -----
+// ----- Pickers -----
 
-// Fill the model list with the models that match `query`.
-// An empty query shows all models.
-function renderModelList(query) {
+// Close functions of all pickers. Only one list stays open at a time.
+const pickerClosers = [];
+
+// Build a searchable picker: an input, a list, keyboard use, and the
+// screen reader link between them.
+// `getRows(query)` returns the rows to show:
+//   { group: "Name" } for a group header,
+//   { empty: "Text" } for a message when nothing matches,
+//   { value, label, selected } for an option.
+// `onPick(value)` runs after the user picks an option.
+// `format(value)` gives the text to show in the input.
+// `getValue()` gives the current pick, so a closed list can restore the text.
+function createPicker({ input, list, wrapper, idPrefix, getRows, format, getValue, onPick }) {
+  let options = [];
+  let values = [];
+  let activePos = -1;
+
+  // Mark one option as the active option for the keyboard.
+  // A position below 0 or above the end wraps around the list.
+  function setActive(pos) {
+    if (options.length === 0) {
+      activePos = -1;
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    if (activePos >= 0) options[activePos].classList.remove("active");
+    activePos = ((pos % options.length) + options.length) % options.length;
+    options[activePos].classList.add("active");
+    input.setAttribute("aria-activedescendant", options[activePos].id);
+    options[activePos].scrollIntoView({ block: "nearest" });
+  }
+
+  function clearActive() {
+    for (const option of options) option.classList.remove("active");
+    activePos = -1;
+    input.removeAttribute("aria-activedescendant");
+  }
+
+  function pick(value) {
+    close();
+    input.value = format(value);
+    onPick(value);
+  }
+
+  function open(query) {
+    for (const closeOther of pickerClosers) {
+      if (closeOther !== close) closeOther();
+    }
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    list.innerHTML = "";
+    options = [];
+    values = [];
+    activePos = -1;
+    let selectedPos = -1;
+
+    for (const row of getRows(query)) {
+      const item = document.createElement("li");
+      if (row.group !== undefined) {
+        item.className = "picker-group";
+        item.setAttribute("role", "presentation");
+        item.textContent = row.group;
+      } else if (row.empty !== undefined) {
+        item.className = "picker-empty";
+        item.setAttribute("role", "presentation");
+        item.textContent = row.empty;
+      } else {
+        item.className = "picker-option";
+        item.id = idPrefix + "-" + options.length;
+        item.textContent = row.label;
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", row.selected ? "true" : "false");
+        if (row.selected) {
+          item.classList.add("selected");
+          selectedPos = options.length;
+        }
+        item.addEventListener("click", () => pick(row.value));
+        options.push(item);
+        values.push(row.value);
+      }
+      list.appendChild(item);
+    }
+
+    // Start on the current pick if it is shown, else on the first match.
+    setActive(selectedPos >= 0 ? selectedPos : 0);
+  }
+
+  function close() {
+    if (list.hidden) return;
+    list.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    clearActive();
+    input.value = format(getValue());
+  }
+
+  input.addEventListener("focus", () => {
+    open("");
+    input.select();
+  });
+
+  input.addEventListener("input", () => open(input.value));
+
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (list.hidden) {
+        open("");
+      } else {
+        setActive(activePos + (event.key === "ArrowDown" ? 1 : -1));
+      }
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      if (list.hidden) {
+        open("");
+      } else if (options.length > 0) {
+        pick(values[activePos >= 0 ? activePos : 0]);
+      }
+    } else if (event.key === "Escape") {
+      close();
+      input.select();
+    }
+  });
+
+  // Close the list when the user clicks somewhere else.
+  document.addEventListener("mousedown", (event) => {
+    if (!wrapper.contains(event.target)) close();
+  });
+
+  pickerClosers.push(close);
+}
+
+// Rows for the model list: grouped by company, highest score first.
+function getModelRows(query) {
   const q = query.trim().toLowerCase();
-  visibleModels = [];
-  modelOptions.innerHTML = "";
+  const rows = [];
 
-  for (const company of getCompanies(MODELS)) {
+  for (const company of getCompanies()) {
     const matches = MODELS
       .map((model, index) => ({ model, index }))
       .filter(({ model }) =>
@@ -86,193 +210,67 @@ function renderModelList(query) {
 
     if (matches.length === 0) continue;
 
-    const header = document.createElement("li");
-    header.className = "picker-group";
-    header.setAttribute("role", "presentation");
-    header.textContent = company;
-    modelOptions.appendChild(header);
-
+    rows.push({ group: company });
     for (const { model, index } of matches) {
-      const item = document.createElement("li");
-      item.className = "picker-option";
-      item.id = "model-option-" + index;
-      if (index === selectedModelIndex) item.classList.add("selected");
-      item.textContent = model.name;
-      item.setAttribute("role", "option");
-      item.setAttribute("aria-selected", index === selectedModelIndex ? "true" : "false");
-      item.addEventListener("click", () => chooseModel(index));
-      modelOptions.appendChild(item);
-      visibleModels.push(index);
+      rows.push({ value: index, label: model.name, selected: index === selectedModelIndex });
     }
   }
 
-  if (visibleModels.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "picker-empty";
-    empty.setAttribute("role", "presentation");
-    empty.textContent = "No models found";
-    modelOptions.appendChild(empty);
+  if (rows.length === 0) rows.push({ empty: "No models found" });
+  return rows;
+}
+
+// Rows for the company list, in alphabetical order.
+function getCompanyRows(query) {
+  const q = query.trim().toLowerCase();
+  const available = getAvailableCompanies();
+  const rows = [];
+
+  for (const company of available) {
+    if (q !== "" && !company.toLowerCase().includes(q)) continue;
+    rows.push({ value: company, label: company, selected: company === selectedCompany });
   }
-}
 
-// Mark one model option as the active option for the keyboard.
-// A position below 0 or above the end wraps around the list.
-function setActiveModel(pos) {
-  if (visibleModels.length === 0) {
-    activeModelPos = -1;
-    modelSearch.removeAttribute("aria-activedescendant");
-    return;
+  if (rows.length === 0) {
+    rows.push({ empty: available.length === 0 ? "No other company to compare with" : "No companies found" });
   }
-  activeModelPos = ((pos % visibleModels.length) + visibleModels.length) % visibleModels.length;
-  const id = "model-option-" + visibleModels[activeModelPos];
-  for (const item of modelOptions.querySelectorAll(".picker-option")) {
-    item.classList.toggle("active", item.id === id);
-  }
-  modelSearch.setAttribute("aria-activedescendant", id);
-  const activeItem = document.getElementById(id);
-  if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+  return rows;
 }
 
-// Set the active option to the chosen model if it is shown, else the first.
-function resetActiveModel() {
-  const selectedPos = visibleModels.indexOf(selectedModelIndex);
-  setActiveModel(selectedPos >= 0 ? selectedPos : 0);
-}
+createPicker({
+  input: modelSearch,
+  list: modelOptions,
+  wrapper: modelPicker,
+  idPrefix: "model-option",
+  getRows: getModelRows,
+  format: (index) => (MODELS[index] ? MODELS[index].name : ""),
+  getValue: () => selectedModelIndex,
+  onPick: chooseModel,
+});
 
-function openModelList(query) {
-  modelOptions.hidden = false;
-  modelSearch.setAttribute("aria-expanded", "true");
-  renderModelList(query);
-  resetActiveModel();
-}
-
-// Remove the active option marks and the screen reader link.
-function clearActiveModel() {
-  modelSearch.removeAttribute("aria-activedescendant");
-  activeModelPos = -1;
-  for (const item of modelOptions.querySelectorAll(".picker-option.active")) {
-    item.classList.remove("active");
-  }
-}
-
-function closeModelList() {
-  if (modelOptions.hidden) return;
-  modelOptions.hidden = true;
-  modelSearch.setAttribute("aria-expanded", "false");
-  clearActiveModel();
-  modelSearch.value = selectedModelIndex >= 0 ? MODELS[selectedModelIndex].name : "";
-}
+createPicker({
+  input: companySearch,
+  list: companyOptions,
+  wrapper: companyPicker,
+  idPrefix: "company-option",
+  getRows: getCompanyRows,
+  format: (company) => company ?? "",
+  getValue: () => selectedCompany,
+  onPick: chooseCompany,
+});
 
 function chooseModel(index) {
   selectedModelIndex = index;
-  const model = MODELS[index];
-
-  modelOptions.hidden = true;
-  modelSearch.setAttribute("aria-expanded", "false");
-  clearActiveModel();
-  modelSearch.value = model.name;
-
   // Keep the selected company if it is still valid for the new model.
   // Otherwise, clear it and let the user pick a company.
-  const available = getAvailableCompanies();
-  if (!available.includes(selectedCompany)) {
-    selectedCompany = null;
-  }
+  if (!getAvailableCompanies().includes(selectedCompany)) selectedCompany = null;
   companySearch.value = selectedCompany ?? "";
-
-  update();
-  updateUrl();
-}
-
-// ----- Company picker -----
-
-// Fill the company list with the companies that match `query`.
-// An empty query shows all companies.
-function renderCompanyList(query) {
-  const q = query.trim().toLowerCase();
-  visibleCompanies = [];
-  companyOptions.innerHTML = "";
-
-  for (const company of getAvailableCompanies()) {
-    if (q !== "" && !company.toLowerCase().includes(q)) continue;
-
-    const item = document.createElement("li");
-    item.className = "picker-option";
-    item.id = "company-option-" + visibleCompanies.length;
-    if (company === selectedCompany) item.classList.add("selected");
-    item.textContent = company;
-    item.setAttribute("role", "option");
-    item.setAttribute("aria-selected", company === selectedCompany ? "true" : "false");
-    item.addEventListener("click", () => chooseCompany(company));
-    companyOptions.appendChild(item);
-    visibleCompanies.push(company);
-  }
-
-  if (visibleCompanies.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "picker-empty";
-    empty.setAttribute("role", "presentation");
-    empty.textContent = getAvailableCompanies().length === 0 ? "No other company to compare with" : "No companies found";
-    companyOptions.appendChild(empty);
-  }
-}
-
-// Mark one company option as the active option for the keyboard.
-// A position below 0 or above the end wraps around the list.
-function setActiveCompany(pos) {
-  if (visibleCompanies.length === 0) {
-    activeCompanyPos = -1;
-    companySearch.removeAttribute("aria-activedescendant");
-    return;
-  }
-  activeCompanyPos = ((pos % visibleCompanies.length) + visibleCompanies.length) % visibleCompanies.length;
-  const id = "company-option-" + activeCompanyPos;
-  for (const item of companyOptions.querySelectorAll(".picker-option")) {
-    item.classList.toggle("active", item.id === id);
-  }
-  companySearch.setAttribute("aria-activedescendant", id);
-  const activeItem = document.getElementById(id);
-  if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
-}
-
-// Set the active option to the chosen company if it is shown, else the first.
-function resetActiveCompany() {
-  const selectedPos = visibleCompanies.indexOf(selectedCompany);
-  setActiveCompany(selectedPos >= 0 ? selectedPos : 0);
-}
-
-function openCompanyList(query) {
-  companyOptions.hidden = false;
-  companySearch.setAttribute("aria-expanded", "true");
-  renderCompanyList(query);
-  resetActiveCompany();
-}
-
-// Remove the active option marks and the screen reader link.
-function clearActiveCompany() {
-  companySearch.removeAttribute("aria-activedescendant");
-  activeCompanyPos = -1;
-  for (const item of companyOptions.querySelectorAll(".picker-option.active")) {
-    item.classList.remove("active");
-  }
-}
-
-function closeCompanyList() {
-  if (companyOptions.hidden) return;
-  companyOptions.hidden = true;
-  companySearch.setAttribute("aria-expanded", "false");
-  clearActiveCompany();
-  companySearch.value = selectedCompany ?? "";
+  sync();
 }
 
 function chooseCompany(company) {
   selectedCompany = company;
-  companyOptions.hidden = true;
-  companySearch.setAttribute("aria-expanded", "false");
-  clearActiveCompany();
-  companySearch.value = company;
-  update();
-  updateUrl();
+  sync();
 }
 
 // ----- Results -----
@@ -289,145 +287,87 @@ function alignConnector() {
   connector.style.marginTop = Math.round(center - connector.offsetHeight / 2) + "px";
 }
 
+// Text for the gap line, for example "12 points higher" or "Same score".
+function formatGap(difference) {
+  const gap = Math.round(Math.abs(difference) * 10) / 10;
+  if (gap === 0) return "Same score";
+  const points = gap === 1 ? "1 point" : gap + " points";
+  return points + (difference > 0 ? " higher" : " lower");
+}
+
+// Fill the list of other close models. Leave out models that are much
+// further away than the closest model.
+function renderOtherModels(model, closestModels) {
+  const topGap = Math.abs(closestModels[0].score - model.score);
+  const others = closestModels
+    .slice(1)
+    .filter((other) => Math.abs(other.score - model.score) <= topGap + CLOSE_MARGIN);
+
+  resultOthersList.innerHTML = "";
+  resultOthers.hidden = others.length === 0;
+
+  for (const other of others) {
+    const item = document.createElement("li");
+    item.title = other.name + " (score " + other.score + ")";
+
+    const name = document.createElement("span");
+    name.className = "other-name";
+    name.textContent = other.name;
+
+    const score = document.createElement("span");
+    score.className = "other-score";
+    score.textContent = other.score;
+
+    item.appendChild(name);
+    item.appendChild(score);
+    resultOthersList.appendChild(item);
+  }
+}
+
 function update() {
   const model = MODELS[selectedModelIndex];
-  if (MODELS.length === 0) {
-    modelScore.textContent = "";
-    modelDeprecated.hidden = true;
-    resultWarning.hidden = true;
-    result.hidden = true;
-    message.hidden = false;
-    message.textContent = "No models in the list. Add models to models.js.";
-    swapButton.disabled = true;
-    alignConnector();
-    return;
-  }
+  const closestModels = model && selectedCompany ? findClosestModels(model, selectedCompany, 3) : [];
+  const closest = closestModels[0] || null;
 
   modelScore.textContent = model ? model.score : "";
   modelDeprecated.hidden = !model || !model.deprecated;
-
-  const closestModels = model && selectedCompany ? findClosestModels(model, selectedCompany, 3) : [];
-  const closest = closestModels[0] || null;
+  swapButton.disabled = !closest;
 
   if (!closest) {
     result.hidden = true;
     message.hidden = false;
-    if (!model && !selectedCompany) message.textContent = "Pick a model and a company to compare.";
+    if (MODELS.length === 0) message.textContent = "No models in the list. Add models to models.js.";
+    else if (!model && !selectedCompany) message.textContent = "Pick a model and a company to compare.";
     else if (!model) message.textContent = "Pick a model to compare.";
     else message.textContent = "Pick a company to compare.";
-    swapButton.disabled = true;
     alignConnector();
     return;
   }
 
   message.hidden = true;
   result.hidden = false;
-  swapButton.disabled = false;
   resultName.textContent = closest.name;
   resultName.title = closest.name;
   resultScore.textContent = closest.score;
+
   const difference = closest.score - model.score;
-  const gap = Math.round(Math.abs(difference) * 10) / 10;
-  if (gap === 0) {
-    resultGap.textContent = "Same score";
-  } else {
-    resultGap.textContent = (gap === 1 ? "1 point" : gap + " points") + (difference > 0 ? " higher" : " lower");
-  }
-  resultWarning.hidden = gap <= SUBSTANTIAL_GAP;
+  resultGap.textContent = formatGap(difference);
+  resultWarning.hidden = Math.round(Math.abs(difference) * 10) / 10 <= SUBSTANTIAL_GAP;
   resultDeprecated.hidden = !closest.deprecated;
 
-  // Show up to two more close models from the same company.
-  // Leave out models that are much further away than the closest model.
-  const others = closestModels
-    .slice(1)
-    .filter((other) => Math.abs(other.score - model.score) <= Math.abs(closest.score - model.score) + CLOSE_MARGIN);
-  resultOthersList.innerHTML = "";
-  resultOthers.hidden = others.length === 0;
-  for (const other of others) {
-    const item = document.createElement("li");
-    item.title = other.name + " (score " + other.score + ")";
-    const name = document.createElement("span");
-    name.className = "other-name";
-    name.textContent = other.name;
-    const score = document.createElement("span");
-    score.className = "other-score";
-    score.textContent = other.score;
-    item.appendChild(name);
-    item.appendChild(score);
-    resultOthersList.appendChild(item);
-  }
+  renderOtherModels(model, closestModels);
   alignConnector();
+}
+
+// Update the page and the share link together.
+function sync() {
+  update();
+  updateUrl();
 }
 
 // ----- Events -----
 
-modelSearch.addEventListener("focus", () => {
-  openModelList("");
-  modelSearch.select();
-});
-
-modelSearch.addEventListener("input", () => {
-  openModelList(modelSearch.value);
-});
-
-modelSearch.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-    event.preventDefault();
-    if (modelOptions.hidden) {
-      openModelList("");
-    } else {
-      setActiveModel(activeModelPos + (event.key === "ArrowDown" ? 1 : -1));
-    }
-  } else if (event.key === "Enter") {
-    event.preventDefault();
-    if (modelOptions.hidden) {
-      openModelList("");
-    } else if (visibleModels.length > 0) {
-      chooseModel(visibleModels[activeModelPos >= 0 ? activeModelPos : 0]);
-    }
-  } else if (event.key === "Escape") {
-    closeModelList();
-    modelSearch.select();
-  }
-});
-
-companySearch.addEventListener("focus", () => {
-  openCompanyList("");
-  companySearch.select();
-});
-
-companySearch.addEventListener("input", () => {
-  openCompanyList(companySearch.value);
-});
-
-companySearch.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-    event.preventDefault();
-    if (companyOptions.hidden) {
-      openCompanyList("");
-    } else {
-      setActiveCompany(activeCompanyPos + (event.key === "ArrowDown" ? 1 : -1));
-    }
-  } else if (event.key === "Enter") {
-    event.preventDefault();
-    if (companyOptions.hidden) {
-      openCompanyList("");
-    } else if (visibleCompanies.length > 0) {
-      chooseCompany(visibleCompanies[activeCompanyPos >= 0 ? activeCompanyPos : 0]);
-    }
-  } else if (event.key === "Escape") {
-    closeCompanyList();
-    companySearch.select();
-  }
-});
-
 window.addEventListener("resize", alignConnector);
-
-// Close the lists when the user clicks somewhere else.
-document.addEventListener("mousedown", (event) => {
-  if (!modelPicker.contains(event.target)) closeModelList();
-  if (!companyPicker.contains(event.target)) closeCompanyList();
-});
 
 // Swap the sides: the matched model becomes the chosen model, and the
 // company of the old chosen model becomes the chosen company.
@@ -440,13 +380,11 @@ swapButton.addEventListener("click", () => {
   selectedCompany = model.company;
   modelSearch.value = closest.name;
   companySearch.value = selectedCompany;
-  update();
-  updateUrl();
+  sync();
 });
 
 // ----- Theme -----
 
-const themeToggle = document.getElementById("theme-toggle");
 let currentTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
 
 function applyTheme(theme) {
@@ -477,7 +415,7 @@ function updateUrl() {
   const model = MODELS[selectedModelIndex];
   const params = new URLSearchParams();
   if (model) params.set("model", model.name);
-  if (model && selectedCompany) params.set("company", selectedCompany);
+  if (selectedCompany) params.set("company", selectedCompany);
   const query = params.toString();
   const url = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
   try {
@@ -511,5 +449,4 @@ function readUrl() {
 // ----- Start -----
 
 readUrl();
-update();
-updateUrl();
+sync();
