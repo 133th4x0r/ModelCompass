@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare AI models by score. Pick a model and a company to see the closest model from that company.">
   <title>Model Compass</title>
+  <link rel="icon" type="image/png" href="compass.png">
   <script>
     // Dark mode is the default. Use the saved light choice if there is one.
     try {
       if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
     } catch (error) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header>
+    <img class="logo" src="compass.png" alt="" width="40" height="40">
     <h1>Model Compass</h1>
     <button type="button" id="theme-toggle" class="theme-toggle">Light mode</button>
   </header>
