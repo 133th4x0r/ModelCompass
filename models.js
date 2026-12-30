@@ -28,6 +28,7 @@ const MODELS = [
   { name: "Claude Opus 5", company: "Anthropic", score: 61, deprecated: true },
   { name: "Claude Sonnet 5.6", company: "Anthropic", score: 59, deprecated: false },
   { name: "Claude Opus 5.5", company: "Anthropic", score: 55, deprecated: true },
+  { name: "Claude Sonnet 5.5", company: "Anthropic", score: 52, deprecated: true },
   { name: "Claude Sonnet 5", company: "Anthropic", score: 53, deprecated: true },
   { name: "Claude Haiku 5.5", company: "Anthropic", score: 34, deprecated: false },
   // DeepSeek
