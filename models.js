@@ -13,7 +13,7 @@
 // name        the model name. It must be unique.
 // company     the company name. The company dropdown is built from this field.
 // score       a single number from Artificial Analysis.
-// deprecated  true if Artificial Analysis no longer lists the model, or a newer version exists.
+// deprecated  true if a newer version of the same model exists.
 //             The page then shows a note under the score.
 
 const MODELS = [
@@ -38,7 +38,7 @@ const MODELS = [
   { name: "Gemini 4 Neon", company: "Google", score: 171, deprecated: false },
   { name: "Gemini 4 Carbon", company: "Google", score: 170, deprecated: false },
   { name: "Gemini Helium", company: "Google", score: 167, deprecated: false },
-  { name: "Gemini 3.5 Flash", company: "Google", score: 155, deprecated: true },
+  { name: "Gemini 3.5 Flash", company: "Google", score: 155, deprecated: false },
   // Kimi
   { name: "Kimi K3.1 Pro", company: "Kimi", score: 161, deprecated: false },
   // Meta
