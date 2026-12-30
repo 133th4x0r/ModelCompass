@@ -25,7 +25,7 @@ Edit `models.js`. Each model is one object:
 - `name` is the model name. It must be unique.
 - `company` is the company name. The company dropdown is built from this field.
 - `score` is a single number.
-- `deprecated` is `true` or `false`. Set it to `true` if Artificial Analysis no longer lists the model. The page then shows a note under the score: "Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated."
+- `deprecated` is `true` or `false`. Set it to `true` if Artificial Analysis no longer lists the model, or if a newer version exists. The page then shows a note under the score: "Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated."
 
 ## How the match works
 

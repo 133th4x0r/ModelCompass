@@ -13,7 +13,7 @@
 // name        the model name. It must be unique.
 // company     the company name. The company dropdown is built from this field.
 // score       a single number from Artificial Analysis.
-// deprecated  true if Artificial Analysis no longer lists the model.
+// deprecated  true if Artificial Analysis no longer lists the model, or a newer version exists.
 //             The page then shows a note under the score.
 
 const MODELS = [
