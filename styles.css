@@ -234,6 +234,42 @@ header h1 {
   text-align: center;
 }
 
+.other-matches {
+  margin-top: 16px;
+}
+
+.other-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.other-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.other-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-size: 16px;
+}
+
+.other-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.other-score {
+  flex: none;
+  color: var(--text-soft);
+}
+
 .message {
   margin-top: 16px;
   font-size: 18px;

@@ -13,6 +13,8 @@ const result = document.getElementById("result");
 const resultName = document.getElementById("result-name");
 const resultScore = document.getElementById("result-score");
 const resultGap = document.getElementById("result-gap");
+const resultOthers = document.getElementById("result-others");
+const resultOthersList = document.getElementById("result-others-list");
 const resultDeprecated = document.getElementById("result-deprecated");
 const resultWarning = document.getElementById("result-warning");
 const message = document.getElementById("message");
@@ -20,6 +22,10 @@ const connector = document.querySelector(".connector");
 
 // If the closest model is further away than this, show a warning.
 const SUBSTANTIAL_GAP = 15;
+
+// Other models from the company show only if their gap from your model is
+// at most this many points larger than the gap of the closest model.
+const CLOSE_MARGIN = 5;
 
 let selectedModelIndex = -1;
 let selectedCompany = null;
@@ -48,16 +54,15 @@ function getAvailableCompanies() {
   return getCompanies(MODELS).filter((company) => company !== model.company);
 }
 
-// Find the model from `company` whose score is closest to `model.score`.
-function findClosest(model, company) {
-  let best = null;
-  for (const candidate of MODELS) {
-    if (candidate.company !== company) continue;
-    if (best === null || Math.abs(candidate.score - model.score) < Math.abs(best.score - model.score)) {
-      best = candidate;
-    }
-  }
-  return best;
+// Find the models from `company` with the closest scores to `model.score`,
+// nearest first. Models with the same gap keep their order from the list.
+function findClosestModels(model, company, limit) {
+  return MODELS
+    .filter((candidate) => candidate.company === company)
+    .map((candidate, index) => ({ candidate, index, gap: Math.abs(candidate.score - model.score) }))
+    .sort((a, b) => a.gap - b.gap || a.index - b.index)
+    .slice(0, limit)
+    .map((entry) => entry.candidate);
 }
 
 // ----- Model picker -----
@@ -297,7 +302,8 @@ function update() {
   modelScore.textContent = model ? model.score : "";
   modelDeprecated.hidden = !model || !model.deprecated;
 
-  const closest = model && selectedCompany ? findClosest(model, selectedCompany) : null;
+  const closestModels = model && selectedCompany ? findClosestModels(model, selectedCompany, 3) : [];
+  const closest = closestModels[0] || null;
 
   if (!closest) {
     result.hidden = true;
@@ -323,6 +329,27 @@ function update() {
   }
   resultWarning.hidden = gap <= SUBSTANTIAL_GAP;
   resultDeprecated.hidden = !closest.deprecated;
+
+  // Show up to two more close models from the same company.
+  // Leave out models that are much further away than the closest model.
+  const others = closestModels
+    .slice(1)
+    .filter((other) => Math.abs(other.score - model.score) <= Math.abs(closest.score - model.score) + CLOSE_MARGIN);
+  resultOthersList.innerHTML = "";
+  resultOthers.hidden = others.length === 0;
+  for (const other of others) {
+    const item = document.createElement("li");
+    item.title = other.name + " (score " + other.score + ")";
+    const name = document.createElement("span");
+    name.className = "other-name";
+    name.textContent = other.name;
+    const score = document.createElement("span");
+    score.className = "other-score";
+    score.textContent = other.score;
+    item.appendChild(name);
+    item.appendChild(score);
+    resultOthersList.appendChild(item);
+  }
   alignConnector();
 }
 

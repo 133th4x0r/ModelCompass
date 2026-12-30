@@ -31,5 +31,6 @@ Edit `models.js`. Each model is one object:
 
 - The company picker hides the company of the selected model. The two models in a comparison never come from the same company.
 - The site picks the model from the selected company with the smallest difference in score.
-- If two models in that company have the same score difference, the site shows the first one in the list.
+- The site shows the closest model as the main result. It also lists up to two more close models from that company, nearest first. If two models have the same score difference, they are listed in their order from the list.
+- A model is listed as another close model only if its gap from your model is no more than 5 points larger than the gap of the closest model. Change `CLOSE_MARGIN` in `app.js` to adjust this.
 - If the closest model is more than 15 points away from the chosen model, the page shows a warning that suggests another company. Change `SUBSTANTIAL_GAP` in `app.js` to adjust the threshold.
