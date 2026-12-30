@@ -16,7 +16,7 @@ Then open http://127.0.0.1:8123/.
 
 ## Share a result
 
-The address bar always shows the current pick, for example `?model=GPT-6.3+Astra&company=OpenAI`. Copy the link to share the result or bookmark it. A link with an unknown model or company name still opens the site and ignores the bad name.
+The address bar always shows the current pick, for example `?model=GPT-6.3+Astra&company=Anthropic`. Copy the link to share the result or bookmark it. A link with an unknown model or company name still opens the site and ignores the bad name.
 
 ## Add or change models
 
