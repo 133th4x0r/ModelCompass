@@ -2,6 +2,33 @@
   box-sizing: border-box;
 }
 
+/* Dark theme is the default. Light theme uses the data-theme="light" attribute. */
+:root {
+  color-scheme: dark;
+  --bg: #111;
+  --text: #f2f2f2;
+  --text-soft: #d0d0d0;
+  --muted: #a3a3a3;
+  --border: #f2f2f2;
+  --input-bg: #111;
+  --hover: #2a2a2a;
+  --active-bg: #f2f2f2;
+  --active-text: #111;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fff;
+  --text: #111;
+  --text-soft: #333;
+  --muted: #555;
+  --border: #111;
+  --input-bg: #fff;
+  --hover: #f0f0f0;
+  --active-bg: #111;
+  --active-text: #fff;
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -9,14 +36,42 @@ body {
   margin: 0;
   padding: 24px;
   font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  color: #111;
-  background: #fff;
+  color: var(--text);
+  background: var(--bg);
+}
+
+header {
+  position: relative;
+  text-align: center;
 }
 
 header h1 {
   margin: 0 0 56px;
   font-size: 28px;
   font-weight: 600;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 .compare {
@@ -42,7 +97,7 @@ header h1 {
 .panel label {
   margin-bottom: 8px;
   font-size: 14px;
-  color: #555;
+  color: var(--muted);
 }
 
 .picker {
@@ -55,9 +110,9 @@ header h1 {
   padding: 16px 20px;
   font: inherit;
   font-size: 20px;
-  color: #111;
-  background: #fff;
-  border: 3px solid #111;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 3px solid var(--border);
   border-radius: 0;
 }
 
@@ -66,7 +121,7 @@ header h1 {
 }
 
 .picker-input::placeholder {
-  color: #888;
+  color: var(--muted);
 }
 
 .picker-list {
@@ -80,8 +135,8 @@ header h1 {
   list-style: none;
   max-height: 280px;
   overflow-y: auto;
-  background: #fff;
-  border: 3px solid #111;
+  background: var(--bg);
+  border: 3px solid var(--border);
   border-top: none;
 }
 
@@ -90,7 +145,7 @@ header h1 {
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #666;
+  color: var(--muted);
 }
 
 .picker-option {
@@ -100,13 +155,13 @@ header h1 {
 }
 
 .picker-option:hover {
-  background: #f0f0f0;
+  background: var(--hover);
 }
 
 .picker-option.active,
 .picker-option.active:hover {
-  background: #111;
-  color: #fff;
+  background: var(--active-bg);
+  color: var(--active-text);
 }
 
 .picker-option.selected {
@@ -116,13 +171,13 @@ header h1 {
 .picker-empty {
   padding: 10px 20px;
   font-size: 16px;
-  color: #666;
+  color: var(--muted);
 }
 
 .connector {
   align-self: flex-start;
   font-size: 20px;
-  color: #333;
+  color: var(--text-soft);
   white-space: nowrap;
 }
 
@@ -152,7 +207,7 @@ header h1 {
   margin: 12px 0 0;
   font-size: 14px;
   line-height: 1.4;
-  color: #111;
+  color: var(--text);
   text-align: center;
 }
 
@@ -160,14 +215,14 @@ header h1 {
   margin: 12px 0 0;
   font-size: 13px;
   line-height: 1.4;
-  color: #555;
+  color: var(--muted);
   text-align: center;
 }
 
 .message {
   margin-top: 16px;
   font-size: 18px;
-  color: #555;
+  color: var(--muted);
   text-align: center;
 }
 
@@ -186,8 +241,8 @@ header h1 {
 
 .faq details {
   margin-bottom: -3px;
-  border: 3px solid #111;
-  background: #fff;
+  border: 3px solid var(--border);
+  background: var(--bg);
 }
 
 .faq summary {
@@ -206,7 +261,7 @@ header h1 {
   padding: 0 20px;
   font-size: 16px;
   line-height: 1.5;
-  color: #333;
+  color: var(--text-soft);
 }
 
 .faq details ul {
@@ -218,6 +273,10 @@ header h1 {
   padding-bottom: 16px;
 }
 
+.faq a {
+  color: var(--text);
+}
+
 footer {
   padding: 8px 0;
   font-size: 14px;
@@ -225,12 +284,18 @@ footer {
 }
 
 footer a {
-  color: #555;
+  color: var(--muted);
 }
 
 @media (max-width: 760px) {
   header h1 {
     margin-bottom: 24px;
+  }
+
+  .theme-toggle {
+    position: static;
+    display: block;
+    margin: 0 auto 24px;
   }
 
   .compare {

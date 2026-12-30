@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Model Compass</title>
-  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Dark mode is the default. Use the saved light choice if there is one.
+    try {
+      if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header>
     <h1>Model Compass</h1>
+    <button type="button" id="theme-toggle" class="theme-toggle">Light mode</button>
   </header>
 
   <main class="compare">
@@ -87,6 +94,6 @@
   </footer>
 
   <script src="models.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
