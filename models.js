@@ -59,7 +59,7 @@ const MODELS = [
   { name: "GPT-6.3 Astra", company: "OpenAI", score: 61, deprecated: false },
   { name: "GPT-5.4", company: "OpenAI", score: 57, deprecated: true },
   { name: "GPT-6.2 Sol", company: "OpenAI", score: 54, deprecated: false },
-  { name: "GPT-5.4 mini", company: "OpenAI", score: 48, deprecated: true },
+  { name: "GPT-5.4 Mini", company: "OpenAI", score: 48, deprecated: true },
   { name: "GPT-6.1 Terra", company: "OpenAI", score: 47, deprecated: false },
   { name: "GPT-6 Luna", company: "OpenAI", score: 24, deprecated: false },
   // Reflection
