@@ -279,12 +279,16 @@ function chooseCompany(company) {
 
 // ----- Price comparison -----
 
+// The unit shown after every price.
+const PRICE_UNIT = "per million input tokens";
+
 // A price is usable when it is a number of 0 or more.
 function hasPrice(model) {
   return typeof model.inputPrice === "number" && isFinite(model.inputPrice) && model.inputPrice >= 0;
 }
 
 // Show a price under a score, for example "$0.15 per million input tokens".
+// Show every digit of the price, so it always matches the price sentence.
 // Hide the line when the price is not known.
 function renderPriceNote(element, model) {
   if (!model || !hasPrice(model)) {
@@ -293,12 +297,17 @@ function renderPriceNote(element, model) {
     return;
   }
   if (model.inputPrice === 0) {
-    element.textContent = "Free per million input tokens";
+    element.textContent = "Free " + PRICE_UNIT;
   } else {
-    let amount = model.inputPrice.toFixed(3).replace(/0+$/, "");
-    if (amount.endsWith(".")) amount += "00";
-    else if (amount.split(".")[1].length === 1) amount += "0";
-    element.textContent = "$" + amount + " per million input tokens";
+    const text = String(model.inputPrice);
+    const plain = text.includes("e")
+      // Very small number: the text form uses exponent notation.
+      ? model.inputPrice.toFixed(10).replace(/0+$/, "").replace(/\.$/, "")
+      : text;
+    const parts = plain.split(".");
+    const frac = parts[1] || "";
+    const amount = parts[0] + "." + (frac + "00").slice(0, Math.max(2, frac.length));
+    element.textContent = "$" + amount + " " + PRICE_UNIT;
   }
   element.hidden = false;
 }
@@ -306,10 +315,11 @@ function renderPriceNote(element, model) {
 // Text that goes between the cheap model name and the expensive model name.
 // `ratio` is expensive price / cheap price, and is more than 1.
 function formatPriceRatio(ratio) {
-  const percent = Math.round((1 - 1 / ratio) * 100);
-  if (percent <= 0) return "less than 1% cheaper than";
-  if (percent >= 99) return "more than 99% cheaper than";
-  return percent + "% cheaper than";
+  // Test the exact percent, not the rounded one, so the sentence is true.
+  const percent = (1 - 1 / ratio) * 100;
+  if (percent < 1) return "less than 1% cheaper than";
+  if (percent > 99) return "more than 99% cheaper than";
+  return Math.round(percent) + "% cheaper than";
 }
 
 // Fill the price sentence. Hide the section until both models have a price.
@@ -322,12 +332,12 @@ function renderPrice(model, closest) {
 
   let text;
   if (model.inputPrice === closest.inputPrice) {
-    text = model.name + " and " + closest.name + " cost the same per million input tokens!";
+    text = model.name + " and " + closest.name + " cost the same " + PRICE_UNIT + "!";
   } else {
     const cheap = model.inputPrice < closest.inputPrice ? model : closest;
     const expensive = cheap === model ? closest : model;
     if (cheap.inputPrice === 0) {
-      text = cheap.name + " is free per million input tokens!";
+      text = cheap.name + " is free " + PRICE_UNIT + "!";
     } else {
       text = cheap.name + " is " + formatPriceRatio(expensive.inputPrice / cheap.inputPrice) + " " + expensive.name + "!";
     }

@@ -30,7 +30,8 @@ Edit `models.js`. Each model is one object:
 - `company` is the company name. The company picker is built from this field.
 - `score` is a single number.
 - `deprecated` is `true` or `false`. Set it to `true` if a newer version of the same model exists. The page then shows a note under the score: "Disclaimer: This model is considered deprecated by Model Compass. This score may be outdated."
-- `inputPrice` is the price in US dollars per million input tokens, for example `1.25`. Use `null` while the price is not known. The price comparison under the scores hides itself until both compared models have a price.
+- `inputPrice` is the price in US dollars per million input tokens, for example `1.25`. Enter a number, not text. Use `null` while the price is not known. The price line and the price comparison hide themselves until both compared models have a price. The price line shows every digit of the number you enter, so enter only the digits you want to show.
+- When you change a price, also bump `models.js?v=1` in `index.html`, so browsers load the new prices.
 
 ## How the match works
 
