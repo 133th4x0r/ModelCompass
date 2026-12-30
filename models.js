@@ -49,7 +49,7 @@ const MODELS = [
   { name: "Mistral 5 Flash Preview", company: "Mistral", score: 160, deprecated: false },
   { name: "Mistral Large 4", company: "Mistral", score: 154, deprecated: false },
   // NVIDIA
-  { name: "Nemotron 3 Ultra", company: "NVIDIA", score: 147, deprecated: true },
+  { name: "Nemotron 3 Ultra", company: "NVIDIA", score: 147, deprecated: false },
   // OpenAI
   { name: "GPT-6.3 Astra", company: "OpenAI", score: 175, deprecated: false },
   { name: "GPT-6.2 Sol", company: "OpenAI", score: 170, deprecated: false },
