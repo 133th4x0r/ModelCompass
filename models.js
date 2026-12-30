@@ -25,20 +25,20 @@ const MODELS = [
   // Anthropic
   { name: "Claude Opus 5.6", company: "Anthropic", score: 176, deprecated: false },
   { name: "Claude Fable 5.2", company: "Anthropic", score: 173, deprecated: false },
-  { name: "Claude Opus 5", company: "Anthropic", score: 165, deprecated: true },
   { name: "Claude Sonnet 5.6", company: "Anthropic", score: 170, deprecated: false },
   { name: "Claude Opus 5.5", company: "Anthropic", score: 169, deprecated: true },
   { name: "Claude Sonnet 5.5", company: "Anthropic", score: 166, deprecated: true },
-  { name: "Claude Sonnet 5", company: "Anthropic", score: 157, deprecated: true },
+  { name: "Claude Opus 5", company: "Anthropic", score: 165, deprecated: true },
   { name: "Claude Haiku 5.5", company: "Anthropic", score: 160, deprecated: false },
+  { name: "Claude Sonnet 5", company: "Anthropic", score: 157, deprecated: true },
   // DeepSeek
   { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 160, deprecated: false },
   { name: "DeepSeek V4.1 Flash 1017", company: "DeepSeek", score: 159, deprecated: true },
   // Google
   { name: "Gemini 4 Neon", company: "Google", score: 171, deprecated: false },
-  { name: "Gemini 3.5 Flash", company: "Google", score: 155, deprecated: true },
   { name: "Gemini 4 Carbon", company: "Google", score: 170, deprecated: false },
   { name: "Gemini Helium", company: "Google", score: 167, deprecated: false },
+  { name: "Gemini 3.5 Flash", company: "Google", score: 155, deprecated: true },
   // Kimi
   { name: "Kimi K3.1 Pro", company: "Kimi", score: 161, deprecated: false },
   // Meta
@@ -52,11 +52,11 @@ const MODELS = [
   { name: "Nemotron 3 Ultra", company: "NVIDIA", score: 147, deprecated: true },
   // OpenAI
   { name: "GPT-6.3 Astra", company: "OpenAI", score: 175, deprecated: false },
-  { name: "GPT-5.4", company: "OpenAI", score: 158, deprecated: true },
   { name: "GPT-6.2 Sol", company: "OpenAI", score: 170, deprecated: false },
-  { name: "GPT-5.4 Mini", company: "OpenAI", score: 149, deprecated: true },
   { name: "GPT-6.1 Terra", company: "OpenAI", score: 168, deprecated: false },
+  { name: "GPT-5.4", company: "OpenAI", score: 158, deprecated: true },
   { name: "GPT-6 Luna", company: "OpenAI", score: 157, deprecated: false },
+  { name: "GPT-5.4 Mini", company: "OpenAI", score: 149, deprecated: true },
   // Reflection
   { name: "Beam 1.0", company: "Reflection", score: 151, deprecated: false },
   // SpaceXAI
