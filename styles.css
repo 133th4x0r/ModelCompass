@@ -103,6 +103,12 @@ header h1 {
   background: #f0f0f0;
 }
 
+.picker-option.active,
+.picker-option.active:hover {
+  background: #111;
+  color: #fff;
+}
+
 .picker-option.selected {
   font-weight: 600;
 }

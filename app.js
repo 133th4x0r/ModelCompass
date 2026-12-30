@@ -25,8 +25,12 @@ let selectedCompany = null;
 
 // Indexes of the model options that are currently visible in the list.
 let visibleModels = [];
+// Position of the active option in the model list. -1 means no active option.
+let activeModelPos = -1;
 // Names of the company options that are currently visible in the list.
 let visibleCompanies = [];
+// Position of the active option in the company list. -1 means no active option.
+let activeCompanyPos = -1;
 
 // Companies in alphabetical order, built from the model list.
 function getCompanies(models) {
@@ -77,12 +81,14 @@ function renderModelList(query) {
 
     const header = document.createElement("li");
     header.className = "picker-group";
+    header.setAttribute("role", "presentation");
     header.textContent = company;
     modelOptions.appendChild(header);
 
     for (const { model, index } of matches) {
       const item = document.createElement("li");
       item.className = "picker-option";
+      item.id = "model-option-" + index;
       if (index === selectedModelIndex) item.classList.add("selected");
       item.textContent = model.name;
       item.setAttribute("role", "option");
@@ -96,21 +102,57 @@ function renderModelList(query) {
   if (visibleModels.length === 0) {
     const empty = document.createElement("li");
     empty.className = "picker-empty";
+    empty.setAttribute("role", "presentation");
     empty.textContent = "No models found";
     modelOptions.appendChild(empty);
   }
+}
+
+// Mark one model option as the active option for the keyboard.
+// A position below 0 or above the end wraps around the list.
+function setActiveModel(pos) {
+  if (visibleModels.length === 0) {
+    activeModelPos = -1;
+    modelSearch.removeAttribute("aria-activedescendant");
+    return;
+  }
+  activeModelPos = ((pos % visibleModels.length) + visibleModels.length) % visibleModels.length;
+  const id = "model-option-" + visibleModels[activeModelPos];
+  for (const item of modelOptions.querySelectorAll(".picker-option")) {
+    item.classList.toggle("active", item.id === id);
+  }
+  modelSearch.setAttribute("aria-activedescendant", id);
+  const activeItem = document.getElementById(id);
+  if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+}
+
+// Set the active option to the chosen model if it is shown, else the first.
+function resetActiveModel() {
+  const selectedPos = visibleModels.indexOf(selectedModelIndex);
+  setActiveModel(selectedPos >= 0 ? selectedPos : 0);
 }
 
 function openModelList(query) {
   modelOptions.hidden = false;
   modelSearch.setAttribute("aria-expanded", "true");
   renderModelList(query);
+  resetActiveModel();
+}
+
+// Remove the active option marks and the screen reader link.
+function clearActiveModel() {
+  modelSearch.removeAttribute("aria-activedescendant");
+  activeModelPos = -1;
+  for (const item of modelOptions.querySelectorAll(".picker-option.active")) {
+    item.classList.remove("active");
+  }
 }
 
 function closeModelList() {
   if (modelOptions.hidden) return;
   modelOptions.hidden = true;
   modelSearch.setAttribute("aria-expanded", "false");
+  clearActiveModel();
   modelSearch.value = selectedModelIndex >= 0 ? MODELS[selectedModelIndex].name : "";
 }
 
@@ -120,6 +162,7 @@ function chooseModel(index) {
 
   modelOptions.hidden = true;
   modelSearch.setAttribute("aria-expanded", "false");
+  clearActiveModel();
   modelSearch.value = model.name;
 
   // Keep the selected company if it is still valid for the new model.
@@ -147,6 +190,7 @@ function renderCompanyList(query) {
 
     const item = document.createElement("li");
     item.className = "picker-option";
+    item.id = "company-option-" + visibleCompanies.length;
     if (company === selectedCompany) item.classList.add("selected");
     item.textContent = company;
     item.setAttribute("role", "option");
@@ -159,21 +203,57 @@ function renderCompanyList(query) {
   if (visibleCompanies.length === 0) {
     const empty = document.createElement("li");
     empty.className = "picker-empty";
+    empty.setAttribute("role", "presentation");
     empty.textContent = getAvailableCompanies().length === 0 ? "No other company to compare with" : "No companies found";
     companyOptions.appendChild(empty);
   }
+}
+
+// Mark one company option as the active option for the keyboard.
+// A position below 0 or above the end wraps around the list.
+function setActiveCompany(pos) {
+  if (visibleCompanies.length === 0) {
+    activeCompanyPos = -1;
+    companySearch.removeAttribute("aria-activedescendant");
+    return;
+  }
+  activeCompanyPos = ((pos % visibleCompanies.length) + visibleCompanies.length) % visibleCompanies.length;
+  const id = "company-option-" + activeCompanyPos;
+  for (const item of companyOptions.querySelectorAll(".picker-option")) {
+    item.classList.toggle("active", item.id === id);
+  }
+  companySearch.setAttribute("aria-activedescendant", id);
+  const activeItem = document.getElementById(id);
+  if (activeItem) activeItem.scrollIntoView({ block: "nearest" });
+}
+
+// Set the active option to the chosen company if it is shown, else the first.
+function resetActiveCompany() {
+  const selectedPos = visibleCompanies.indexOf(selectedCompany);
+  setActiveCompany(selectedPos >= 0 ? selectedPos : 0);
 }
 
 function openCompanyList(query) {
   companyOptions.hidden = false;
   companySearch.setAttribute("aria-expanded", "true");
   renderCompanyList(query);
+  resetActiveCompany();
+}
+
+// Remove the active option marks and the screen reader link.
+function clearActiveCompany() {
+  companySearch.removeAttribute("aria-activedescendant");
+  activeCompanyPos = -1;
+  for (const item of companyOptions.querySelectorAll(".picker-option.active")) {
+    item.classList.remove("active");
+  }
 }
 
 function closeCompanyList() {
   if (companyOptions.hidden) return;
   companyOptions.hidden = true;
   companySearch.setAttribute("aria-expanded", "false");
+  clearActiveCompany();
   companySearch.value = selectedCompany ?? "";
 }
 
@@ -181,6 +261,7 @@ function chooseCompany(company) {
   selectedCompany = company;
   companyOptions.hidden = true;
   companySearch.setAttribute("aria-expanded", "false");
+  clearActiveCompany();
   companySearch.value = company;
   update();
 }
@@ -249,9 +330,20 @@ modelSearch.addEventListener("input", () => {
 });
 
 modelSearch.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && visibleModels.length > 0) {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
-    chooseModel(visibleModels[0]);
+    if (modelOptions.hidden) {
+      openModelList("");
+    } else {
+      setActiveModel(activeModelPos + (event.key === "ArrowDown" ? 1 : -1));
+    }
+  } else if (event.key === "Enter") {
+    event.preventDefault();
+    if (modelOptions.hidden) {
+      openModelList("");
+    } else if (visibleModels.length > 0) {
+      chooseModel(visibleModels[activeModelPos >= 0 ? activeModelPos : 0]);
+    }
   } else if (event.key === "Escape") {
     closeModelList();
     modelSearch.select();
@@ -268,9 +360,20 @@ companySearch.addEventListener("input", () => {
 });
 
 companySearch.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && visibleCompanies.length > 0) {
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
-    chooseCompany(visibleCompanies[0]);
+    if (companyOptions.hidden) {
+      openCompanyList("");
+    } else {
+      setActiveCompany(activeCompanyPos + (event.key === "ArrowDown" ? 1 : -1));
+    }
+  } else if (event.key === "Enter") {
+    event.preventDefault();
+    if (companyOptions.hidden) {
+      openCompanyList("");
+    } else if (visibleCompanies.length > 0) {
+      chooseCompany(visibleCompanies[activeCompanyPos >= 0 ? activeCompanyPos : 0]);
+    }
   } else if (event.key === "Escape") {
     closeCompanyList();
     companySearch.select();
