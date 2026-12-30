@@ -181,6 +181,7 @@ function chooseModel(index) {
   companySearch.value = selectedCompany ?? "";
 
   update();
+  updateUrl();
 }
 
 // ----- Company picker -----
@@ -271,6 +272,7 @@ function chooseCompany(company) {
   clearActiveCompany();
   companySearch.value = company;
   update();
+  updateUrl();
 }
 
 // ----- Results -----
@@ -439,6 +441,7 @@ swapButton.addEventListener("click", () => {
   modelSearch.value = closest.name;
   companySearch.value = selectedCompany;
   update();
+  updateUrl();
 });
 
 // ----- Theme -----
@@ -467,6 +470,46 @@ themeToggle.addEventListener("click", () => {
   } catch (error) {}
 });
 
+// ----- Share link -----
+
+// Put the current pick in the address bar, so the link can be shared or bookmarked.
+function updateUrl() {
+  const model = MODELS[selectedModelIndex];
+  const params = new URLSearchParams();
+  if (model) params.set("model", model.name);
+  if (model && selectedCompany) params.set("company", selectedCompany);
+  const query = params.toString();
+  const url = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
+  try {
+    history.replaceState(null, "", url);
+  } catch (error) {}
+}
+
+// Read the picks from the link. Names are not case sensitive.
+// Unknown names are ignored.
+function readUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const sharedModel = (params.get("model") || "").trim().toLowerCase();
+  const sharedCompany = (params.get("company") || "").trim().toLowerCase();
+
+  if (sharedModel) {
+    const index = MODELS.findIndex((model) => model.name.toLowerCase() === sharedModel);
+    if (index >= 0) {
+      selectedModelIndex = index;
+      modelSearch.value = MODELS[index].name;
+    }
+  }
+  if (sharedCompany) {
+    const company = getAvailableCompanies().find((name) => name.toLowerCase() === sharedCompany);
+    if (company) {
+      selectedCompany = company;
+      companySearch.value = company;
+    }
+  }
+}
+
 // ----- Start -----
 
+readUrl();
 update();
+updateUrl();
