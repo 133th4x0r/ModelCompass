@@ -1,7 +1,6 @@
 # To-Do
 
 - No meta description, no favicon. A search engine and a shared link will look bare. Add a favicon and a one-line description.
-- Show the gap number, for example "12 points apart", under the scores. The user then sees how close the match is without a warning.
 - Add a swap button. The match is not the same in both directions, so a swap helps compare.
 - Show two or three close models from the company, not only one. Some matches are ties or near ties.
 - Add a simple share link, for example ?model=GPT-6.3+Astra&company=Google, so a result can be sent or bookmarked.

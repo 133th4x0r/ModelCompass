@@ -12,6 +12,7 @@ const modelDeprecated = document.getElementById("model-deprecated");
 const result = document.getElementById("result");
 const resultName = document.getElementById("result-name");
 const resultScore = document.getElementById("result-score");
+const resultGap = document.getElementById("result-gap");
 const resultDeprecated = document.getElementById("result-deprecated");
 const resultWarning = document.getElementById("result-warning");
 const message = document.getElementById("message");
@@ -313,7 +314,14 @@ function update() {
   resultName.textContent = closest.name;
   resultName.title = closest.name;
   resultScore.textContent = closest.score;
-  resultWarning.hidden = Math.abs(closest.score - model.score) <= SUBSTANTIAL_GAP;
+  const difference = closest.score - model.score;
+  const gap = Math.round(Math.abs(difference) * 10) / 10;
+  if (gap === 0) {
+    resultGap.textContent = "Same score";
+  } else {
+    resultGap.textContent = (gap === 1 ? "1 point" : gap + " points") + (difference > 0 ? " higher" : " lower");
+  }
+  resultWarning.hidden = gap <= SUBSTANTIAL_GAP;
   resultDeprecated.hidden = !closest.deprecated;
   alignConnector();
 }

@@ -10,7 +10,7 @@
       if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
     } catch (error) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header>
@@ -47,6 +47,7 @@
       <div class="result" id="result" hidden>
         <div class="result-name" id="result-name"></div>
         <div class="score" id="result-score"></div>
+        <p class="gap-note" id="result-gap"></p>
         <p class="gap-warning" id="result-warning" hidden>Warning: This is the closest model from this company, but the gap is large. Try another company.</p>
         <p class="deprecated-note" id="result-deprecated" hidden>Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated.</p>
       </div>
@@ -94,6 +95,6 @@
   </footer>
 
   <script src="models.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
