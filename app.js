@@ -9,9 +9,11 @@ const companyOptions = document.getElementById("company-options");
 const companyPicker = document.getElementById("company-picker");
 const modelScore = document.getElementById("model-score");
 const modelDeprecated = document.getElementById("model-deprecated");
+const modelPrice = document.getElementById("model-price");
 const result = document.getElementById("result");
 const resultName = document.getElementById("result-name");
 const resultScore = document.getElementById("result-score");
+const resultPrice = document.getElementById("result-price");
 const resultGap = document.getElementById("result-gap");
 const resultOthers = document.getElementById("result-others");
 const resultOthersList = document.getElementById("result-others-list");
@@ -282,6 +284,25 @@ function hasPrice(model) {
   return typeof model.inputPrice === "number" && isFinite(model.inputPrice) && model.inputPrice >= 0;
 }
 
+// Show a price under a score, for example "$0.15 per million input tokens".
+// Hide the line when the price is not known.
+function renderPriceNote(element, model) {
+  if (!model || !hasPrice(model)) {
+    element.hidden = true;
+    element.textContent = "";
+    return;
+  }
+  if (model.inputPrice === 0) {
+    element.textContent = "Free per million input tokens";
+  } else {
+    let amount = model.inputPrice.toFixed(3).replace(/0+$/, "");
+    if (amount.endsWith(".")) amount += "00";
+    else if (amount.split(".")[1].length === 1) amount += "0";
+    element.textContent = "$" + amount + " per million input tokens";
+  }
+  element.hidden = false;
+}
+
 // Text that goes between the cheap model name and the expensive model name.
 // `ratio` is expensive price / cheap price, and is more than 1.
 function formatPriceRatio(ratio) {
@@ -373,6 +394,7 @@ function update() {
   const closest = closestModels[0] || null;
 
   modelScore.textContent = model ? model.score : "";
+  renderPriceNote(modelPrice, model);
   modelDeprecated.hidden = !model || !model.deprecated;
   swapButton.disabled = !closest;
 
@@ -393,6 +415,7 @@ function update() {
   resultName.textContent = closest.name;
   resultName.title = closest.name;
   resultScore.textContent = closest.score;
+  renderPriceNote(resultPrice, closest);
 
   const difference = closest.score - model.score;
   resultGap.textContent = formatGap(difference);

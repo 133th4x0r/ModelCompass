@@ -12,7 +12,7 @@
       if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
     } catch (error) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header>
@@ -33,6 +33,7 @@
       <div class="result">
         <div class="result-name" aria-hidden="true">&nbsp;</div>
         <div class="score" id="model-score"></div>
+        <p class="price-note" id="model-price" hidden></p>
         <p class="deprecated-note" id="model-deprecated" hidden>Disclaimer: This model is considered deprecated by Model Compass. This score may be outdated.</p>
       </div>
     </section>
@@ -55,6 +56,7 @@
         <div class="score" id="result-score"></div>
         <p class="gap-note" id="result-gap"></p>
         <p class="gap-warning" id="result-warning" hidden>Warning: This is the closest model from this company, but the gap is large. Try another company.</p>
+        <p class="price-note" id="result-price" hidden></p>
         <p class="deprecated-note" id="result-deprecated" hidden>Disclaimer: This model is considered deprecated by Model Compass. This score may be outdated.</p>
         <div class="other-matches" id="result-others" hidden>
           <p class="other-title">Other close models from this company:</p>
@@ -115,6 +117,6 @@
   </footer>
 
   <script src="models.js"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
