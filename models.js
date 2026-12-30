@@ -18,10 +18,10 @@
 
 const MODELS = [
   // Alibaba
-  { name: "Qwen4 Max", company: "Alibaba", score: 39, deprecated: false },
-  { name: "Qwen4 35B A3B", company: "Alibaba", score: 24, deprecated: false },
+  { name: "Qwen4 Max", company: "Alibaba", score: 160, deprecated: false },
+  { name: "Qwen4 35B A3B", company: "Alibaba", score: 151, deprecated: false },
   // Amazon
-  { name: "Amazon Ergo", company: "Amazon", score: 35, deprecated: false },
+  { name: "Amazon Ergo", company: "Amazon", score: 157, deprecated: false },
   // Anthropic
   { name: "Claude Opus 5.6", company: "Anthropic", score: 176, deprecated: false },
   { name: "Claude Fable 5.2", company: "Anthropic", score: 173, deprecated: false },
@@ -35,43 +35,34 @@ const MODELS = [
   { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 160, deprecated: false },
   { name: "DeepSeek V4.1 Flash 1017", company: "DeepSeek", score: 159, deprecated: true },
   // Google
-  { name: "Gemini 4 Neon", company: "Google", score: 59, deprecated: false },
-  { name: "Gemini 3.5 Flash", company: "Google", score: 55, deprecated: true },
-  { name: "Gemini 4 Carbon", company: "Google", score: 55, deprecated: false },
-  { name: "Gemini Helium", company: "Google", score: 55, deprecated: false },
-  // InclusionAI
-  { name: "Ling 3.3 Flash", company: "InclusionAI", score: 41, deprecated: false },
+  { name: "Gemini 4 Neon", company: "Google", score: 171, deprecated: false },
+  { name: "Gemini 3.5 Flash", company: "Google", score: 155, deprecated: true },
+  { name: "Gemini 4 Carbon", company: "Google", score: 170, deprecated: false },
+  { name: "Gemini Helium", company: "Google", score: 167, deprecated: false },
   // Kimi
-  { name: "Kimi K3.1 Pro", company: "Kimi", score: 43, deprecated: false },
+  { name: "Kimi K3.1 Pro", company: "Kimi", score: 161, deprecated: false },
   // Meta
-  { name: "Muse Wonder Full", company: "Meta", score: 46, deprecated: false },
-  { name: "Muse Wonder", company: "Meta", score: 40, deprecated: false },
-  { name: "Muse Ember 1.1", company: "Meta", score: 37, deprecated: false },
-  { name: "Muse Glimmer 1.5", company: "Meta", score: 31, deprecated: false },
-  // MiniMax
-  { name: "MiniMax-M4", company: "MiniMax", score: 43, deprecated: false },
+  { name: "Muse Wonder", company: "Meta", score: 162, deprecated: false },
+  { name: "Muse Ember 1.1", company: "Meta", score: 160, deprecated: false },
+  { name: "Muse Glimmer 1.5", company: "Meta", score: 156, deprecated: false },
   // Mistral
-  { name: "Mistral 5 Flash", company: "Mistral", score: 37, deprecated: false },
-  { name: "Mistral Large 4", company: "Mistral", score: 24, deprecated: false },
+  { name: "Mistral 5 Flash Preview", company: "Mistral", score: 160, deprecated: false },
+  { name: "Mistral Large 4", company: "Mistral", score: 154, deprecated: false },
   // NVIDIA
-  { name: "Nemotron 3 Ultra 550B A55B", company: "NVIDIA", score: 47.7, deprecated: true },
-  { name: "Nemotron 3.5 Lightning", company: "NVIDIA", score: 24, deprecated: true },
-  { name: "Nemotron 3.5 Super VL", company: "NVIDIA", score: 13, deprecated: false },
+  { name: "Nemotron 3 Ultra", company: "NVIDIA", score: 147, deprecated: true },
   // OpenAI
-  { name: "GPT-6.3 Astra", company: "OpenAI", score: 61, deprecated: false },
-  { name: "GPT-5.4", company: "OpenAI", score: 57, deprecated: true },
-  { name: "GPT-6.2 Sol", company: "OpenAI", score: 54, deprecated: false },
-  { name: "GPT-5.4 Mini", company: "OpenAI", score: 48, deprecated: true },
-  { name: "GPT-6.1 Terra", company: "OpenAI", score: 47, deprecated: false },
-  { name: "GPT-6 Luna", company: "OpenAI", score: 24, deprecated: false },
+  { name: "GPT-6.3 Astra", company: "OpenAI", score: 175, deprecated: false },
+  { name: "GPT-5.4", company: "OpenAI", score: 158, deprecated: true },
+  { name: "GPT-6.2 Sol", company: "OpenAI", score: 170, deprecated: false },
+  { name: "GPT-5.4 Mini", company: "OpenAI", score: 149, deprecated: true },
+  { name: "GPT-6.1 Terra", company: "OpenAI", score: 168, deprecated: false },
+  { name: "GPT-6 Luna", company: "OpenAI", score: 157, deprecated: false },
   // Reflection
-  { name: "Beam 1.0", company: "Reflection", score: 15, deprecated: false },
+  { name: "Beam 1.0", company: "Reflection", score: 151, deprecated: false },
   // SpaceXAI
-  { name: "Grok 4.7", company: "SpaceXAI", score: 34, deprecated: false },
+  { name: "Grok 4.7", company: "SpaceXAI", score: 156, deprecated: false },
   // Thinking Machines
-  { name: "Inkling 2 Small", company: "Thinking Machines", score: 28, deprecated: false },
-  // Upstage
-  { name: "Solar Mini 4.5", company: "Upstage", score: 23, deprecated: false },
+  { name: "Inkling 2 Small", company: "Thinking Machines", score: 158, deprecated: false },
   // Z.ai
-  { name: "GLM-5.4", company: "Z.ai", score: 37, deprecated: false },
+  { name: "GLM-5.4", company: "Z.ai", score: 157, deprecated: false },
 ];
