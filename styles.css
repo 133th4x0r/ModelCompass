@@ -5,28 +5,32 @@
 /* Dark theme is the default. Light theme uses the data-theme="light" attribute. */
 :root {
   color-scheme: dark;
-  --bg: #111;
+  --bg: #111111;
+  --panel: #1a1a1a;
   --text: #f2f2f2;
-  --text-soft: #d0d0d0;
-  --muted: #a3a3a3;
-  --border: #f2f2f2;
-  --input-bg: #111;
-  --hover: #2a2a2a;
-  --active-bg: #f2f2f2;
-  --active-text: #111;
+  --text-soft: #c8c8c8;
+  --muted: #9a9a9a;
+  --line: #333333;
+  --input-bg: #111111;
+  --hover: #262626;
+  --accent: #fbbf24;
+  --active-bg: #fbbf24;
+  --active-text: #111111;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #fff;
-  --text: #111;
-  --text-soft: #333;
-  --muted: #555;
-  --border: #111;
-  --input-bg: #fff;
-  --hover: #f0f0f0;
-  --active-bg: #111;
-  --active-text: #fff;
+  --bg: #ffffff;
+  --panel: #f6f6f6;
+  --text: #111111;
+  --text-soft: #333333;
+  --muted: #5c5c5c;
+  --line: #d6d6d6;
+  --input-bg: #ffffff;
+  --hover: #ececec;
+  --accent: #b45309;
+  --active-bg: #b45309;
+  --active-text: #ffffff;
 }
 
 body {
@@ -47,15 +51,16 @@ header {
 
 header .logo {
   display: block;
-  width: 40px;
-  height: 40px;
-  margin: 0 auto 12px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
 }
 
 header h1 {
-  margin: 0 0 56px;
-  font-size: 28px;
+  margin: 0 0 48px;
+  font-size: 34px;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .theme-toggle {
@@ -65,19 +70,20 @@ header h1 {
   padding: 6px 12px;
   font: inherit;
   font-size: 14px;
-  color: var(--text);
+  color: var(--muted);
   background: transparent;
-  border: 2px solid var(--border);
-  border-radius: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .theme-toggle:hover {
+  color: var(--text);
   background: var(--hover);
 }
 
 .theme-toggle:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -99,11 +105,17 @@ header h1 {
   flex-direction: column;
   width: 100%;
   max-width: 340px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 .panel label {
   margin-bottom: 8px;
-  font-size: 14px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -114,17 +126,19 @@ header h1 {
 
 .picker-input {
   width: 100%;
-  padding: 16px 20px;
+  padding: 14px 16px;
   font: inherit;
   font-size: 20px;
   color: var(--text);
   background: var(--input-bg);
-  border: 3px solid var(--border);
-  border-radius: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
 .picker-input:focus {
   outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .picker-input::placeholder {
@@ -133,7 +147,7 @@ header h1 {
 
 .picker-list {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 4px);
   left: 0;
   right: 0;
   z-index: 10;
@@ -142,13 +156,14 @@ header h1 {
   list-style: none;
   max-height: 280px;
   overflow-y: auto;
-  background: var(--bg);
-  border: 3px solid var(--border);
-  border-top: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .picker-group {
-  padding: 10px 20px 4px;
+  padding: 10px 16px 4px;
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -156,7 +171,7 @@ header h1 {
 }
 
 .picker-option {
-  padding: 10px 20px;
+  padding: 10px 16px;
   font-size: 18px;
   cursor: pointer;
 }
@@ -176,7 +191,7 @@ header h1 {
 }
 
 .picker-empty {
-  padding: 10px 20px;
+  padding: 10px 16px;
   font-size: 16px;
   color: var(--muted);
 }
@@ -185,43 +200,48 @@ header h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .connector {
-  font-size: 20px;
-  color: var(--text-soft);
+  font-size: 18px;
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .swap {
-  padding: 4px 12px;
+  padding: 4px 8px;
   font: inherit;
   font-size: 14px;
-  color: var(--text);
+  color: var(--muted);
   background: transparent;
-  border: 2px solid var(--border);
-  border-radius: 0;
+  border: none;
+  border-radius: 4px;
   cursor: pointer;
 }
 
 .swap:hover:not(:disabled) {
+  color: var(--accent);
   background: var(--hover);
 }
 
 .swap:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .swap:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: default;
 }
 
 .score {
   margin-top: 24px;
-  font-size: 32px;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
   text-align: center;
 }
 
@@ -238,7 +258,7 @@ header h1 {
 }
 
 .result .score {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .gap-note {
@@ -253,7 +273,7 @@ header h1 {
   margin: 12px 0 0;
   font-size: 14px;
   line-height: 1.4;
-  color: var(--text);
+  color: var(--accent);
   text-align: center;
 }
 
@@ -267,6 +287,8 @@ header h1 {
 
 .other-matches {
   margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .other-title {
@@ -299,11 +321,12 @@ header h1 {
 .other-score {
   flex: none;
   color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .message {
   margin-top: 16px;
-  font-size: 18px;
+  font-size: 16px;
   color: var(--muted);
   text-align: center;
 }
@@ -316,20 +339,28 @@ header h1 {
 }
 
 .faq h2 {
-  margin: 0 0 12px;
-  font-size: 22px;
+  margin: 0 0 10px;
+  font-size: 18px;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .faq details {
-  margin-bottom: -3px;
-  border: 3px solid var(--border);
-  background: var(--bg);
+  margin-bottom: 8px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.faq details[open] {
+  background: var(--panel);
 }
 
 .faq summary {
-  padding: 14px 20px;
-  font-size: 18px;
+  padding: 12px 16px;
+  font-size: 17px;
   cursor: pointer;
 }
 
@@ -340,23 +371,23 @@ header h1 {
 .faq details p,
 .faq details ul {
   margin: 0 0 12px;
-  padding: 0 20px;
+  padding: 0 16px;
   font-size: 16px;
   line-height: 1.5;
   color: var(--text-soft);
 }
 
 .faq details ul {
-  padding-left: 40px;
+  padding-left: 36px;
 }
 
 .faq details > :last-child {
   margin-bottom: 0;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
 }
 
 .faq a {
-  color: var(--text);
+  color: var(--accent);
 }
 
 footer {
@@ -367,11 +398,22 @@ footer {
 
 footer a {
   color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 760px) {
+  header .logo {
+    width: 48px;
+    height: 48px;
+  }
+
   header h1 {
     margin-bottom: 24px;
+    font-size: 28px;
   }
 
   .theme-toggle {
@@ -384,6 +426,4 @@ footer a {
     flex-direction: column;
     align-items: center;
   }
-
-
 }
