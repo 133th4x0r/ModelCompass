@@ -59,12 +59,13 @@ const MODELS = [
   { name: "Nemotron 3.5 Lightning 30B A3B", company: "NVIDIA", score: 1351, deprecated: true },
   { name: "Nemotron 3.5 Super VL 120B A12B", company: "NVIDIA", score: 880, deprecated: false },
   // OpenAI
-  { name: "GPT-6.3 Astra", company: "OpenAI", score: 61, deprecated: false },
-  { name: "GPT-5.4", company: "OpenAI", score: 57, deprecated: true },
-  { name: "GPT-6.2 Sol", company: "OpenAI", score: 54, deprecated: false },
-  { name: "GPT-5.4 Mini", company: "OpenAI", score: 48, deprecated: true },
-  { name: "GPT-6.1 Terra", company: "OpenAI", score: 47, deprecated: false },
-  { name: "GPT-6 Luna", company: "OpenAI", score: 24, deprecated: false },
+  { name: "GPT-6.3 Astra", company: "OpenAI", score: 1395, deprecated: false },
+  { name: "GPT-5.4", company: "OpenAI", score: 1475, deprecated: true },
+  { name: "GPT-6.2 Sol", company: "OpenAI", score: 1219, deprecated: false },
+  { name: "GPT-5.4 Mini", company: "OpenAI", score: 1447, deprecated: true },
+  { name: "GPT-6.1 Terra", company: "OpenAI", score: 1237, deprecated: false },
+  { name: "GPT-6 Luna", company: "OpenAI", score: 1092, deprecated: false },
+  { name: "GPT-4 (0613)", company: "OpenAI", score: 1277, deprecated: true },
   // Reflection
   { name: "Beam 1.0", company: "Reflection", score: 15, deprecated: false },
   // SpaceXAI
