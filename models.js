@@ -23,17 +23,17 @@ const MODELS = [
   // Amazon
   { name: "Amazon Ergo", company: "Amazon", score: 35, deprecated: false },
   // Anthropic
-  { name: "Claude Opus 5.6", company: "Anthropic", score: 65, deprecated: false },
-  { name: "Claude Fable 5.2", company: "Anthropic", score: 62, deprecated: false },
-  { name: "Claude Opus 5", company: "Anthropic", score: 61, deprecated: true },
-  { name: "Claude Sonnet 5.6", company: "Anthropic", score: 59, deprecated: false },
-  { name: "Claude Opus 5.5", company: "Anthropic", score: 55, deprecated: true },
-  { name: "Claude Sonnet 5.5", company: "Anthropic", score: 52, deprecated: true },
-  { name: "Claude Sonnet 5", company: "Anthropic", score: 53, deprecated: true },
-  { name: "Claude Haiku 5.5", company: "Anthropic", score: 34, deprecated: false },
+  { name: "Claude Opus 5.6", company: "Anthropic", score: 176, deprecated: false },
+  { name: "Claude Fable 5.2", company: "Anthropic", score: 173, deprecated: false },
+  { name: "Claude Opus 5", company: "Anthropic", score: 165, deprecated: true },
+  { name: "Claude Sonnet 5.6", company: "Anthropic", score: 170, deprecated: false },
+  { name: "Claude Opus 5.5", company: "Anthropic", score: 169, deprecated: true },
+  { name: "Claude Sonnet 5.5", company: "Anthropic", score: 166, deprecated: true },
+  { name: "Claude Sonnet 5", company: "Anthropic", score: 157, deprecated: true },
+  { name: "Claude Haiku 5.5", company: "Anthropic", score: 160, deprecated: false },
   // DeepSeek
-  { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 40, deprecated: false },
-  { name: "DeepSeek V4.1 Flash 1017", company: "DeepSeek", score: 31, deprecated: true },
+  { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 160, deprecated: false },
+  { name: "DeepSeek V4.1 Flash 1017", company: "DeepSeek", score: 159, deprecated: true },
   // Google
   { name: "Gemini 4 Neon", company: "Google", score: 59, deprecated: false },
   { name: "Gemini 3.5 Flash", company: "Google", score: 55, deprecated: true },
