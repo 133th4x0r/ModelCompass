@@ -181,11 +181,42 @@ header h1 {
   color: var(--muted);
 }
 
+.middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 .connector {
-  align-self: flex-start;
   font-size: 20px;
   color: var(--text-soft);
   white-space: nowrap;
+}
+
+.swap {
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.swap:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.swap:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.swap:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .score {
@@ -354,7 +385,5 @@ footer a {
     align-items: center;
   }
 
-  .connector {
-    align-self: center;
-  }
+
 }

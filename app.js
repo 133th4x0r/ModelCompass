@@ -19,6 +19,7 @@ const resultDeprecated = document.getElementById("result-deprecated");
 const resultWarning = document.getElementById("result-warning");
 const message = document.getElementById("message");
 const connector = document.querySelector(".connector");
+const swapButton = document.getElementById("swap");
 
 // If the closest model is further away than this, show a warning.
 const SUBSTANTIAL_GAP = 15;
@@ -295,6 +296,7 @@ function update() {
     result.hidden = true;
     message.hidden = false;
     message.textContent = "No models in the list. Add models to models.js.";
+    swapButton.disabled = true;
     alignConnector();
     return;
   }
@@ -311,12 +313,14 @@ function update() {
     if (!model && !selectedCompany) message.textContent = "Pick a model and a company to compare.";
     else if (!model) message.textContent = "Pick a model to compare.";
     else message.textContent = "Pick a company to compare.";
+    swapButton.disabled = true;
     alignConnector();
     return;
   }
 
   message.hidden = true;
   result.hidden = false;
+  swapButton.disabled = false;
   resultName.textContent = closest.name;
   resultName.title = closest.name;
   resultScore.textContent = closest.score;
@@ -421,6 +425,20 @@ window.addEventListener("resize", alignConnector);
 document.addEventListener("mousedown", (event) => {
   if (!modelPicker.contains(event.target)) closeModelList();
   if (!companyPicker.contains(event.target)) closeCompanyList();
+});
+
+// Swap the sides: the matched model becomes the chosen model, and the
+// company of the old chosen model becomes the chosen company.
+swapButton.addEventListener("click", () => {
+  const model = MODELS[selectedModelIndex];
+  if (!model || !selectedCompany) return;
+  const closest = findClosestModels(model, selectedCompany, 1)[0];
+  if (!closest) return;
+  selectedModelIndex = MODELS.indexOf(closest);
+  selectedCompany = model.company;
+  modelSearch.value = closest.name;
+  companySearch.value = selectedCompany;
+  update();
 });
 
 // ----- Theme -----
