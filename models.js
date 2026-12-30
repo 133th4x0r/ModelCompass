@@ -18,22 +18,22 @@
 
 const MODELS = [
   // Alibaba
-  { name: "Qwen4 Max", company: "Alibaba", score: 39, deprecated: false },
-  { name: "Qwen4 35B A3B", company: "Alibaba", score: 24, deprecated: false },
+  { name: "Qwen4 Max", company: "Alibaba", score: 1164, deprecated: false },
+  { name: "Qwen4 35B A3B", company: "Alibaba", score: 1090, deprecated: false },
   // Amazon
-  { name: "Amazon Ergo", company: "Amazon", score: 35, deprecated: false },
+  { name: "Amazon Ergo", company: "Amazon", score: 1087, deprecated: false },
   // Anthropic
-  { name: "Claude Opus 5.6", company: "Anthropic", score: 65, deprecated: false },
-  { name: "Claude Fable 5.2", company: "Anthropic", score: 62, deprecated: false },
-  { name: "Claude Opus 5", company: "Anthropic", score: 61, deprecated: true },
-  { name: "Claude Sonnet 5.6", company: "Anthropic", score: 59, deprecated: false },
-  { name: "Claude Opus 5.5", company: "Anthropic", score: 55, deprecated: true },
-  { name: "Claude Sonnet 5.5", company: "Anthropic", score: 52, deprecated: true },
-  { name: "Claude Sonnet 5", company: "Anthropic", score: 53, deprecated: true },
-  { name: "Claude Haiku 5.5", company: "Anthropic", score: 34, deprecated: false },
+  { name: "Claude Opus 5.6", company: "Anthropic", score: 1914, deprecated: false },
+  { name: "Claude Fable 5.2", company: "Anthropic", score: 1441, deprecated: false },
+  { name: "Claude Opus 5", company: "Anthropic", score: 1195, deprecated: true },
+  { name: "Claude Sonnet 5.6", company: "Anthropic", score: 1349, deprecated: false },
+  { name: "Claude Opus 5.5", company: "Anthropic", score: 1383, deprecated: true },
+  { name: "Claude Sonnet 5.5", company: "Anthropic", score: 1308, deprecated: true },
+  { name: "Claude Sonnet 5", company: "Anthropic", score: 1103, deprecated: true },
+  { name: "Claude Haiku 5.5", company: "Anthropic", score: 1112, deprecated: false },
   // DeepSeek
-  { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 40, deprecated: false },
-  { name: "DeepSeek V4.1 Flash 1017", company: "DeepSeek", score: 31, deprecated: true },
+  { name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 1154, deprecated: false },
+  { name: "DeepSeek V4.1 Flash 1017", company: "DeepSeek", score: 1102, deprecated: true },
   // Google
   { name: "Gemini 4 Neon", company: "Google", score: 59, deprecated: false },
   { name: "Gemini 3.5 Flash", company: "Google", score: 55, deprecated: true },
