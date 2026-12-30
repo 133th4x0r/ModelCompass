@@ -23,11 +23,11 @@ const swapButton = document.getElementById("swap");
 const themeToggle = document.getElementById("theme-toggle");
 
 // If the closest model is further away than this, show a warning.
-const SUBSTANTIAL_GAP = 15;
+const SUBSTANTIAL_GAP = 24;
 
 // Other models from the company show only if their gap from your model is
 // at most this many points larger than the gap of the closest model.
-const CLOSE_MARGIN = 5;
+const CLOSE_MARGIN = 8;
 
 // The current pick. A model index of -1 means no model is picked.
 let selectedModelIndex = -1;
