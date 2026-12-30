@@ -331,6 +331,25 @@ header h1 {
   text-align: center;
 }
 
+.price {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 32px;
+  padding: 16px 20px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.price p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
 .faq {
   width: 100%;
   max-width: 900px;

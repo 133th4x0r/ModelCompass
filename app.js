@@ -19,6 +19,8 @@ const resultDeprecated = document.getElementById("result-deprecated");
 const resultWarning = document.getElementById("result-warning");
 const message = document.getElementById("message");
 const connector = document.querySelector(".connector");
+const priceSection = document.getElementById("price");
+const priceCompare = document.getElementById("price-compare");
 const swapButton = document.getElementById("swap");
 const themeToggle = document.getElementById("theme-toggle");
 
@@ -273,6 +275,47 @@ function chooseCompany(company) {
   sync();
 }
 
+// ----- Price comparison -----
+
+// A price is usable when it is a number of 0 or more.
+function hasPrice(model) {
+  return typeof model.inputPrice === "number" && isFinite(model.inputPrice) && model.inputPrice >= 0;
+}
+
+// Text that goes between the cheap model name and the expensive model name.
+// `ratio` is expensive price / cheap price, and is more than 1.
+function formatPriceRatio(ratio) {
+  const percent = Math.round((1 - 1 / ratio) * 100);
+  if (percent <= 0) return "less than 1% cheaper than";
+  if (percent >= 99) return "more than 99% cheaper than";
+  return percent + "% cheaper than";
+}
+
+// Fill the price sentence. Hide the section until both models have a price.
+function renderPrice(model, closest) {
+  if (!model || !closest || !hasPrice(model) || !hasPrice(closest)) {
+    priceSection.hidden = true;
+    priceCompare.textContent = "";
+    return;
+  }
+
+  let text;
+  if (model.inputPrice === closest.inputPrice) {
+    text = model.name + " and " + closest.name + " cost the same per million input tokens!";
+  } else {
+    const cheap = model.inputPrice < closest.inputPrice ? model : closest;
+    const expensive = cheap === model ? closest : model;
+    if (cheap.inputPrice === 0) {
+      text = cheap.name + " is free per million input tokens!";
+    } else {
+      text = cheap.name + " is " + formatPriceRatio(expensive.inputPrice / cheap.inputPrice) + " " + expensive.name + "!";
+    }
+  }
+
+  priceCompare.textContent = text;
+  priceSection.hidden = false;
+}
+
 // ----- Results -----
 
 // Put "is most like" at the same height as the score on the left.
@@ -340,6 +383,7 @@ function update() {
     else if (!model && !selectedCompany) message.textContent = "Pick a model and a company to compare.";
     else if (!model) message.textContent = "Pick a model to compare.";
     else message.textContent = "Pick a company to compare.";
+    renderPrice(model, closest);
     alignConnector();
     return;
   }
@@ -356,6 +400,7 @@ function update() {
   resultDeprecated.hidden = !closest.deprecated;
 
   renderOtherModels(model, closestModels);
+  renderPrice(model, closest);
   alignConnector();
 }
 

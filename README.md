@@ -23,13 +23,14 @@ The address bar always shows the current pick, for example `?model=GPT-6.3+Astra
 Edit `models.js`. Each model is one object:
 
 ```js
-{ name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 61, deprecated: false },
+{ name: "DeepSeek V4.1 Flash 1214", company: "DeepSeek", score: 61, deprecated: false, inputPrice: 0.15 },
 ```
 
 - `name` is the model name. It must be unique.
 - `company` is the company name. The company picker is built from this field.
 - `score` is a single number.
 - `deprecated` is `true` or `false`. Set it to `true` if a newer version of the same model exists. The page then shows a note under the score: "Disclaimer: This model is considered deprecated by Model Compass. This score may be outdated."
+- `inputPrice` is the price in US dollars per million input tokens, for example `1.25`. Use `null` while the price is not known. The price comparison under the scores hides itself until both compared models have a price.
 
 ## How the match works
 
