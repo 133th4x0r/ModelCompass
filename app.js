@@ -20,7 +20,7 @@ const connector = document.querySelector(".connector");
 // If the closest model is further away than this, show a warning.
 const SUBSTANTIAL_GAP = 15;
 
-let selectedModelIndex = MODELS.length > 0 ? 0 : -1;
+let selectedModelIndex = -1;
 let selectedCompany = null;
 
 // Indexes of the model options that are currently visible in the list.
@@ -36,9 +36,10 @@ function getCompanies(models) {
 
 // Companies the user can compare with. The selected model's company is
 // left out, so the two models never come from the same company.
+// Before a model is picked, every company is available.
 function getAvailableCompanies() {
   const model = MODELS[selectedModelIndex];
-  if (!model) return [];
+  if (!model) return getCompanies(MODELS);
   return getCompanies(MODELS).filter((company) => company !== model.company);
 }
 
@@ -122,9 +123,10 @@ function chooseModel(index) {
   modelSearch.value = model.name;
 
   // Keep the selected company if it is still valid for the new model.
+  // Otherwise, clear it and let the user pick a company.
   const available = getAvailableCompanies();
   if (!available.includes(selectedCompany)) {
-    selectedCompany = available.length > 0 ? available[0] : null;
+    selectedCompany = null;
   }
   companySearch.value = selectedCompany ?? "";
 
@@ -199,7 +201,7 @@ function alignConnector() {
 
 function update() {
   const model = MODELS[selectedModelIndex];
-  if (!model) {
+  if (MODELS.length === 0) {
     modelScore.textContent = "";
     modelDeprecated.hidden = true;
     resultWarning.hidden = true;
@@ -210,15 +212,17 @@ function update() {
     return;
   }
 
-  modelScore.textContent = model.score;
-  modelDeprecated.hidden = !model.deprecated;
+  modelScore.textContent = model ? model.score : "";
+  modelDeprecated.hidden = !model || !model.deprecated;
 
-  const closest = selectedCompany ? findClosest(model, selectedCompany) : null;
+  const closest = model && selectedCompany ? findClosest(model, selectedCompany) : null;
 
   if (!closest) {
     result.hidden = true;
     message.hidden = false;
-    message.textContent = "No other company to compare with.";
+    if (!model && !selectedCompany) message.textContent = "Pick a model and a company to compare.";
+    else if (!model) message.textContent = "Pick a model to compare.";
+    else message.textContent = "Pick a company to compare.";
     alignConnector();
     return;
   }
@@ -283,10 +287,4 @@ document.addEventListener("mousedown", (event) => {
 
 // ----- Start -----
 
-if (selectedModelIndex >= 0) {
-  modelSearch.value = MODELS[selectedModelIndex].name;
-  const available = getAvailableCompanies();
-  selectedCompany = available.length > 0 ? available[0] : null;
-  companySearch.value = selectedCompany ?? "";
-}
 update();
