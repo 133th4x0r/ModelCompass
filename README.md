@@ -1,6 +1,6 @@
 # Model Compass
 
-Compare AI models from different companies by score. Pick a model and a company. Model Compass shows the model from that company with the closest score. Both pickers have a search bar: type to filter the list, then click a result or press Enter for the first match.
+Model Compass helps you compare AI models by using companies you're already familiar with as a reference. Pick any model in the first box and a company in the second box. Model Compass will show you the model from that company with the closest score.
 
 Scores come from the [Artificial Analysis](https://artificialanalysis.ai/) Intelligence Index. You enter them by hand in `models.js`.
 
@@ -23,7 +23,7 @@ Edit `models.js`. Each model is one object:
 ```
 
 - `name` is the model name. It must be unique.
-- `company` is the company name. The company dropdown is built from this field.
+- `company` is the company name. The company picker is built from this field.
 - `score` is a single number.
 - `deprecated` is `true` or `false`. Set it to `true` if Artificial Analysis no longer lists the model, or if a newer version exists. The page then shows a note under the score: "Disclaimer: This model is considered deprecated by Artificial Analysis. This score may be outdated."
 
