@@ -2,7 +2,7 @@
 
 Model Compass helps you compare AI models by using companies you're already familiar with as a reference. Pick any model in the first box and a company in the second box. Model Compass will show you the model from that company with the closest score.
 
-Scores come from the [Artificial Analysis](https://artificialanalysis.ai/) Intelligence Index. You enter them by hand in `models.js`.
+Scores come from the [Epoch Capabilities Index](https://epoch.ai/eci). You enter them by hand in `models.js`.
 
 ## Run the site
 

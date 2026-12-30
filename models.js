@@ -1,6 +1,6 @@
 // Model Compass data.
 //
-// Scores come from the Artificial Analysis Intelligence Index.
+// Scores come from the Epoch Capabilities Index.
 // Edit this list by hand: add, remove or change models here.
 // The company dropdown is built from this list. Do not add a
 // separate company list.
@@ -12,7 +12,7 @@
 //
 // name        the model name. It must be unique.
 // company     the company name. The company dropdown is built from this field.
-// score       a single number from Artificial Analysis.
+// score       a single number from Epoch.
 // deprecated  true if a newer version of the same model exists.
 //             The page then shows a note under the score.
 
