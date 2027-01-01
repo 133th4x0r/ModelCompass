@@ -289,11 +289,16 @@ function hasPrice(model) {
 
 // Show a price under a score, for example "$0.15 per million input tokens".
 // Show every digit of the price, so it always matches the price sentence.
-// Hide the line when the price is not known.
+// Show "No listed price" when the price is not known.
 function renderPriceNote(element, model) {
-  if (!model || !hasPrice(model)) {
+  if (!model) {
     element.hidden = true;
     element.textContent = "";
+    return;
+  }
+  if (!hasPrice(model)) {
+    element.textContent = "No listed price";
+    element.hidden = false;
     return;
   }
   if (model.inputPrice === 0) {
