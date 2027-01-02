@@ -1,0 +1,24 @@
+{
+  "name": "Model Compass",
+  "short_name": "Model Compass",
+  "description": "Compare AI models by score. Pick a model and a company to see the closest model from that company.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "compass-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "compass.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
